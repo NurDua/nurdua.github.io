@@ -3,7 +3,7 @@ const ik=(k,f,z)=>`<svg viewBox="0 0 24 24"${z?` width="${z}" height="${z}"`:''}
 const BOLK=['salavat','tesbih','tovbe','rizq','shifa','ruqye','peygember','dualar','gun'];
 const $=(s,r=document)=>r.querySelector(s),A=$('#app'),ALT=$('#alt'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // ---- yaddaş (hamısı yalnız bu telefonda qalır)
-let st={l:'',t:'avto',z:1,o:1,m:1,f:[],c:{},g:'',h:{},y:{},kb:{},x:{},e:{d:{},b:0,h:''},q:{p:1,s:1,a:1,i:[],m:0,t:'qs',lz:1,tc:0,sa:1,rc:'Serif',rb:'Alafasy_64kbps',sp:1,tk:1,nt:{}},n:{usul:'',asr:0,yuk:'bucaq',d:{},oz:{f:18,i:17,m:0}}};
+let st={l:'',t:'avto',z:1,o:1,m:1,f:[],c:{},g:'',h:{},y:{},kb:{},x:{},e:{d:{},b:0,h:''},q:{p:1,s:1,a:1,i:[],m:0,t:'qs',lz:1,tc:0,sa:1,rc:'Serif',rb:'Alafasy_64kbps',sp:1,tk:1,vy:0,nt:{}},n:{usul:'',asr:0,yuk:'bucaq',d:{},oz:{f:18,i:17,m:0}}};
 try{const e=JSON.parse(localStorage.getItem('nurdua2')||'{}');Object.assign(st,e,{q:{...st.q,...e.q},n:{...st.n,...e.n},e:{...st.e,...e.e}})}catch{}
 if(st.t==='gunduz')st.t='nur';
 const ur=['az','tr','en','ru'].find(x=>new RegExp('[?&]'+x+'\\b').test(location.search));if(ur)st.l=ur;
@@ -35,14 +35,14 @@ const indiKer=b=>{const n=Date.now();return kerah(b).find(x=>n>=x[1]&&n<x[2])};
 // ---- tema
 const TR={nur:'#f3f5f0',iksir:'#35080f',yarpaq:'#f2eadb',gece:'#16203a'};
 function gecedir(){if(st.n.lat!=null){const b=vaxt(),n=Date.now();return n<b.gun||n>b.bat}const h=new Date().getHours();return h<7||h>=19}
-function tema(){const g=TR[st.t]?st.t:gecedir()?'gece':'nur';document.documentElement.dataset.t=g;const y=yol();const tf=document.body.classList.contains('tam')&&y[0]==='quran';if(Ses.k&&!(y[0]==='quran'&&+y[1]))Ses.dur();if(Ses.ad&&y[0]!=='esma')Ses.dur();if(y[0]!=='mescid')Mescid.dayan();document.body.className=y[0]==='quran'&&y[1]?'quran'+(tf?' tam':''):/^[sfd]$/.test(y[0])||y[0]==='kubra'&&y[2]?'oxuma':'';$('[name=theme-color]').content=TR[g];Sehne.qur(g)}
+function tema(){const g=TR[st.t]?st.t:gecedir()?'gece':'nur';document.documentElement.dataset.t=g;const y=yol();const tf=document.body.classList.contains('tam')&&y[0]==='quran';if(Ses.k&&!(y[0]==='quran'&&+y[1]))Ses.dur();if(Ses.ad&&y[0]!=='esma')Ses.dur();if(y[0]!=='mescid')Mescid.dayan();document.body.className=y[0]==='quran'&&y[1]?'quran'+(tf?' tam':''):/^[sfd]$/.test(y[0])||y[0]==='kubra'&&y[2]?'oxuma':'';$('[name=theme-color]').content=TR[g];if(EV)Tetbiq.reng(TR[g]);Sehne.qur(g)}
 const bugunSay=()=>Object.keys(st.c).filter(i=>st.c[i]>=(D?.[i]?.c?hd(i):1)).length;
 // ---- mətnlər
 const qisa=s=>{const w=s.split(' ');return w.length>9?w.slice(0,8).join(' ').replace(/[,.]$/,'')+' …':s};
 const ad=i=>{const e=D[i];return e.t?e.t[st.l]:e.w?e.w[st.l]:qisa(e.o[st.l])};
 const hd=i=>st.h[i]||D[i].c?.[0];
 const dua=(i,h)=>{const e=D[i],n=st.c[i]||0,c=e.c&&hd(i);return`<li><a class="ses dua" href="${h}"><span><b>${esc(ad(i))}</b><small>${esc((e.w&&!e.t?e.r[st.l]+' · ':'')+e.m[st.l])}</small></span>${c?`<span class="say${n>=c?' tam':''}">${n?n+' / ':''}${c}</span>`:n?'<span class="say tam">✓</span>':''}</a></li>`};
-const ust=(sag='',b=1)=>`<header class="ust"><div class="sol">${b?`<button class="dug geri" data-geri aria-label="${t.geri}">${ik('ge')}</button><button class="dug evb" data-ev aria-label="${t.anas}">${ik('ev')}</button>`:`<button class="dug geri" data-get="ayar" aria-label="${t.dil}">${st.l.toUpperCase()}</button>`}</div><div>${sag}</div></header>`;
+const ust=(sag='',b=1,orta='')=>`<header class="ust"><div class="sol">${b?`<button class="dug geri" data-geri aria-label="${t.geri}">${ik('ge')}</button><button class="dug evb" data-ev aria-label="${t.anas}">${ik('ev')}</button>`:`<button class="dug geri" data-get="ayar" aria-label="${t.dil}">${st.l.toUpperCase()}</button>`}</div>${orta}<div>${sag}</div></header>`;
 const BSM='<p class="bsm" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>';
 // ---- göy: günəş gün doğumundan batımına, ay batımdan doğuma qədər qövslə gedir
 function goy(){let n=Date.now(),a,b,gun;if(st.n.lat!=null){const v=vaxt();if(n<v.gun){a=vaxt(-1).bat;b=v.gun}else if(n<v.bat){a=v.gun;b=v.bat;gun=1}else{a=v.bat;b=vaxt(1).gun}}else{const d=new Date,h=d.getHours()+d.getMinutes()/60;n=h;gun=h>=7&&h<19;[a,b]=gun?[7,19]:h<7?[-5,7]:[19,31]}
@@ -66,7 +66,7 @@ ana(){const[n,y]=indi(),b=st.n.lat!=null&&vaxt(),nk=b&&novbeti().k,ker=b&&indiKe
  ${ker?`<a class="ker" style="display:block" href="#/namaz">${t.kerindi} · ${saat(ker[2])}</a>`:''}
  <a class="ses gen dolu" href="#/quran"><span><b>${t.quran}</b><small>${st.q.ac&&E&&QM?`${t.qal}: ${surad(st.q.s)}, ${t.seh2} ${st.q.p}`:`604 ${t.qp.toLowerCase()} · 30 ${t.cuz}`}</small></span>${nx('quran')}</a>
  <a class="ses gen" href="#/s/${y}/0"><span><small style="margin:0 0 2px">${t.indi}</small><b style="font-size:18px">${t[n]}</b></span>${ik('ir',0,22)}</a>
- <div class="kq">${kart('iksir',t.iks,t.iksm,'https://iksiri-azam.github.io/?'+st.l,i++)}${kart('kubra',t.kub,t.kubm,'#/kubra',i++)}${kart('elifba',t.elifba,t.elifbam,'#/elifba',i++)}${BOLK.map(k=>kart(k,t[k],yer1(k)?`${ireliSay(k)} / ${say(k)}`:say(k),'#/b/'+k,i++)).join('')}${kart('esma',t.esma,'99','#/esma',i++)}</div>
+ ${Yuk.zolaq()}<div class="kq">${kart('iksir',t.iks,t.iksm,'https://iksiri-azam.github.io/?'+st.l,i++)}${kart('kubra',t.kub,t.kubm,'#/kubra',i++)}${kart('elifba',t.elifba,t.elifbam,'#/elifba',i++)}${BOLK.map(k=>kart(k,t[k],yer1(k)?`${ireliSay(k)} / ${say(k)}`:say(k),'#/b/'+k,i++)).join('')}${kart('esma',t.esma,'99','#/esma',i++)}</div>
  ${st.f.length?`<ul class="sira" style="margin-top:12px"><li><a class="ses" href="#/fav"><b>${t.fav}</b><span class="say">${st.f.length}</span></a></li></ul>`:''}
  ${bs?`<p class="bg1">${t.oxundu(bs)}</p>`:''}</main>`},
 b(k){if(!S[k])return V.ana();const y=yer1(k);Sehne.doldur(y?ireliSay(k)/say(k):.1);
@@ -117,35 +117,43 @@ esma(){if(!E)return yukle();return ust()+`<main><div class="bas"><h2>${t.esma}</
 // ---- Quran
 elifba:i=>elifba(i),
 mescid(){return ust()+Mescid.ui()},
+yukle(){return EV?V.ana():ust()+Yuk.ui()},
 quran(p,a){if(!E||!QM)return yukle();if(p==='axtar')return qAxtar();return p?sehife(Math.max(1,Math.min(604,+p||1)),+a||0):qurAna()}
 };
 const secAd=(s,a)=>s===22&&a===77?t.secs:s===38&&a===24?t.sech:'';
-function qurAna(){const q=st.q,ta=q.t,L=(h,no,b,s,sag,dy)=>`<li${dy?' class="dy"':''}><a class="ses" href="#/quran/${h}"><span class="no">${no}</span><span style="flex:1;min-width:0"><b>${b}</b><small>${s}</small></span>${sag||''}</a>${dy||''}</li>`,sr=s=>`<span class="sr" lang="ar" dir="rtl">${E.s[s-1][0]}</span>`;Sehne.doldur(q.p/604);let g='';
- if(ta==='qs')g=`<input class="axt" type="search" id="sq" placeholder="${t.ax}" aria-label="${t.ax}" autocomplete="off">${q.rc==='Serif'?`<p class="bg1 qls"><span class="dinle kic">${ik('oy',1,11)}</span>${QARI.Serif}: ${Object.keys(SM).length} ${t.sure} <span class="dinle kic bos">${ik('oy',1,11)}</span>${QARI[q.rb]}</p>`:''}<ul class="sira" id="sl">${E.s.map((x,i)=>{const p=sehi(i+1,1);return L(`${p}/${(i+1)*1000+1}`,i+1,surad(i+1),`${t.seh2} ${p} · ${cuzu(i+1,1)}. ${t.cuz} · ${x[5]} ${t.aye}`,sr(i+1),`<button class="dinle${q.rc==='Serif'&&!SM[i+1]?' bos':''}" data-so="${i+1}" aria-label="${surad(i+1)}: ${t.oxut}, ${QARI[qari(i+1)]}">${ik('oy',1,20)}</button>`)}).join('')}</ul>`;
- if(ta==='qc')g=`<ul class="sira">${QM.j.map(([s,a],i)=>L(`${sehi(s,a)}/${s*1000+a}`,i+1,`${i+1}. ${t.cuz}`,`${surad(s)} ${a} · ${t.seh2} ${sehi(s,a)}`,sr(s))).join('')}</ul>`;
- if(ta==='qp')g=`<div class="gd"><input class="axt" type="number" inputmode="numeric" id="pn" min="1" max="604" value="${q.p}" aria-label="${t.qp}"><button class="nav ireli" data-pg>${t.get}</button></div><div class="gd"><input type="range" id="pr" min="1" max="604" value="${q.p}" aria-label="${t.qp}"></div><p class="bg1" id="pi">${sehAd(q.p)}</p>`;
- if(ta==='qe')g=`<div class="sch">${t.secq}</div><ul class="sira">${QM.s.map(([s,a],i)=>L(`${sehi(s,a)}/${s*1000+a}`,i+1,`<span style="color:var(--qir)">${surad(s)}, ${a}</span>`,`${t.seh2} ${sehi(s,a)} · ${cuzu(s,a)}. ${t.cuz}${secAd(s,a)?'<br>'+secAd(s,a):''}`,sr(s))).join('')}</ul>`;
- if(ta==='qi')g=q.i.length?`<ul class="sira">${q.i.map(k=>{const s=Math.floor(k/1000),a=k%1000;return L(`${sehi(s,a)}/${k}`,ik('is',1,18),`${surad(s)}, ${a}`,`${t.seh2} ${sehi(s,a)} · ${cuzu(s,a)}. ${t.cuz}`,sr(s))}).join('')}</ul>`:`<p class="bg1">${t.bosi}</p>`;
- if(ta==='qi'){const K=Object.keys(q.nt).map(Number);g+=`${K.length?`<h3 class="qrup">${t.qeydler}</h3><ul class="sira">${K.map(k=>{const s=Math.floor(k/1000),a=k%1000;return L(`${sehi(s,a)}/${k}`,'✎',`${surad(s)}, ${a}`,esc(q.nt[k]))}).join('')}</ul>`:''}<div class="iki" style="margin-top:16px"><button class="nav" data-cx ${K.length?'':'disabled'}>${t.cixar}</button><label class="nav">${t.sal}<input type="file" id="nf" accept=".json,application/json" hidden></label></div>`}
- return ust()+`<main class="${qurAna.a?'sakit':''}"><div class="bas" style="padding-bottom:12px"><h2>${t.quran}</h2></div><a class="ses gen dolu" style="margin:0" href="#/quran/${q.p}"><span><small style="margin:0 0 2px">${q.ac?t.qal:t.basla}</small><b>${surad(q.s)}</b><small>${t.seh2} ${q.p} · ${cuzu(...QM.p[q.p-1])}. ${t.cuz}</small></span>${nx('quran')}</a>
- <div class="tab" role="group"><button data-get="quran/axtar">${t.qx}</button>${['qs','qc','qp','qe','qi'].map(k=>`<button data-qt="${k}" aria-pressed="${ta===k}">${t[k]}</button>`).join('')}</div>${g}</main>`}
+const QT={qs:1,qc:1,qi:1};
+function qurAna(){const q=st.q,ta=QT[q.t]?q.t:q.t==='qe'?'qi':'qs';Sehne.doldur(q.p/604);
+ const L=(h,no,b,s,sag,dy)=>`<li><a href="#/quran/${h}"><i>${no}</i><span><b>${b}</b><small>${s}</small></span>${sag||''}</a>${dy||''}</li>`,sr=s=>`<span class="sr" lang="ar" dir="rtl">${E.s[s-1][0]}</span>`,
+ al1=(k,no)=>{const s=Math.floor(k/1000),a=k%1000;return L(`${sehi(s,a)}/${k}`,no,`${surad(s)}, ${a}`,q.nt[k]?esc(q.nt[k]):`${t.seh2} ${sehi(s,a)} · ${cuzu(s,a)}. ${t.cuz}`,sr(s))};let g='';
+ if(ta==='qs')g=`<ul class="ql" id="sl">${E.s.map((x,i)=>{const p=sehi(i+1,1);return L(`${p}/${(i+1)*1000+1}`,i+1,surad(i+1),`${x[5]} ${t.aye} · ${t.seh2} ${p}`,sr(i+1),`<button class="qo${q.rc==='Serif'&&!SM[i+1]?' bos':''}" data-so="${i+1}" aria-label="${surad(i+1)}: ${t.oxut}, ${QARI[qari(i+1)]}">${ik('oy',0,18)}</button>`)}).join('')}</ul>${q.rc==='Serif'?`<p class="bg1 qls"><span class="qo">${ik('oy',0,14)}</span>${QARI.Serif}<span class="qo bos">${ik('oy',0,14)}</span>${QARI[q.rb]}</p>`:''}`;
+ if(ta==='qc')g=`<ul class="ql">${QM.j.map(([s,a],i)=>L(`${sehi(s,a)}/${s*1000+a}`,i+1,`${i+1}. ${t.cuz}`,`${surad(s)} ${a} · ${t.seh2} ${sehi(s,a)}`,sr(s))).join('')}</ul>`;
+ if(ta==='qi'){const K=Object.keys(q.nt).map(Number).filter(k=>!q.i.includes(k)),H=[...q.i,...K];g=`<h3 class="qh">${t.qi}</h3>${H.length?`<ul class="ql">${H.map(k=>al1(k,q.nt[k]?'✎':ik('is',1,15))).join('')}</ul>`:`<p class="bg1" style="text-align:left;margin:4px 0 0">${t.bosi}</p>`}
+  <h3 class="qh">${t.qe}</h3><ul class="ql">${QM.s.map(([s,a],i)=>L(`${sehi(s,a)}/${s*1000+a}`,i+1,`<span style="color:var(--qir)">${surad(s)}, ${a}</span>`,secAd(s,a)||`${t.seh2} ${sehi(s,a)}`,sr(s))).join('')}</ul>
+  <h3 class="qh">${t.qeydler}</h3><div class="iki"><button class="nav" data-cx ${Object.keys(q.nt).length?'':'disabled'}>${t.cixar}</button><label class="nav">${t.sal}<input type="file" id="nf" accept=".json,application/json" hidden></label></div>`}
+ return ust(`<button class="dug" data-get="quran/axtar" aria-label="${t.qx}">${ik('ax')}</button><button class="dug" data-qa aria-label="${t.qa}">${ik('ay')}</button>`)+`<main class="qm ${qurAna.a?'sakit':''}"><h2>${t.quran}</h2>
+ <a class="qd1" href="#/quran/${q.p}" style="--d:${(q.p/6.04).toFixed(1)}%"><span><small>${q.ac?t.qal:t.basla}</small><b>${surad(q.s)}${q.a>1?`, ${q.a}`:''}</b></span><span class="no">${q.p} / 604</span>${ik('ir',0,18)}</a>
+ <div class="qt" role="group">${Object.keys(QT).map(k=>`<button data-qt="${k}" aria-pressed="${ta===k}">${t[k]}</button>`).join('')}</div>
+ ${ta==='qs'?`<input class="qx" type="search" id="sq" placeholder="${t.axq}" aria-label="${t.axq}" autocomplete="off" enterkeyhint="go"><p id="sqn"></p>`:''}${g}</main>`}
 const sehAd=p=>{const[s,a]=QM.p[p-1];return`${surad(s)} ${a} · ${cuzu(s,a)}. ${t.cuz}`};
 const reqem=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 function ayeler(p){const[s0,a0]=QM.p[p-1],n=QM.p[p]||[115,1],o=[];for(let s=s0,a=a0;s<n[0]||s===n[0]&&a<n[1];){o.push([s,a]);if(++a>E.s[s-1][5]){s++;a=1}if(s>114)break}return o}
 const AR=(v,s,a)=>Tecvid.yaz(v,s,a,st.q.lz,st.q.tc);
-function sehife(p,hed){const l=st.l;if(!Q.ar||!Q[l]){Promise.all(['ar',l].map(async k=>{Q[k]=Q[k]||await al(`data/q/${k}.json`)})).then(ciz).catch(sehv);return gozle()}
- const L=ayeler(p),[s,a]=hed?[Math.floor(hed/1000),hed%1000]:L[0],q=st.q;Object.assign(q,{p,s,a,ac:1});save();Sehne.doldur(p/604);
- const sc=([s,a])=>QM.s.some(x=>x[0]===s&&x[1]===a),SC=L.filter(sc),m=q.m;let g='',ac=0;const bagla=()=>{if(ac)g+='</p>';ac=0};
- for(const[s,a]of L){if(a===1){bagla();g+=`<div class="suad"><svg viewBox="0 0 60 44" aria-hidden="true"><path d="M58 2H30Q4 4 2 22 4 40 30 42H58M52 8H32Q12 10 9 22 12 34 32 36H52"/><path class="qz" d="M20 15l3 4 5 3-5 3-3 4-3-4-5-3 5-3Z"/></svg><div><b>${surad(s)}</b><span class="sr" lang="ar" dir="rtl">${E.s[s-1][0]}</span></div><svg viewBox="0 0 60 44" aria-hidden="true" style="transform:scaleX(-1)"><path d="M58 2H30Q4 4 2 22 4 40 30 42H58M52 8H32Q12 10 9 22 12 34 32 36H52"/><path class="qz" d="M20 15l3 4 5 3-5 3-3 4-3-4-5-3 5-3Z"/></svg></div>`;if(s!==1&&s!==9)g+=BSM}
+// Bir səhifənin mətni; barmaqla vərəqləyəndə qonşu səhifə də bununla çəkilir
+function sehMetn(p,hed){const l=st.l,q=st.q,L=ayeler(p),m=q.m,sc=([s,a])=>QM.s.some(x=>x[0]===s&&x[1]===a),SC=L.filter(sc);let g='',ac=0;const bagla=()=>{if(ac)g+='</p>';ac=0};
+ for(const[s,a]of L){if(a===1){bagla();g+=`<div class="suad"><b>${surad(s)}</b><span class="sr" lang="ar" dir="rtl">${E.s[s-1][0]}</span></div>`;if(s!==1&&s!==9)g+=BSM}
   const k=s*1000+a,c=(sc([s,a])?' sc':'')+(k===hed?' sel':'')+(k===Ses.k?' oxn':''),x=AR(Q.ar[s-1][a-1],s,a),nt=q.nt[k]?'<sup>✎</sup>':'';
   if(m){g+=`<div class="aye${c}" data-aye="${k}"><p class="ar" lang="ar" dir="rtl">${x} <span style="color:var(--nur);font-size:.86em">۝${reqem(a)}</span></p><p class="men">${sc([s,a])?`<b style="color:var(--qir)">${t.sec}. </b>`:''}${a}. ${esc(Q[l][s-1][a-1])}${nt}</p></div>`}
   else{if(!ac){g+='<p class="mus" lang="ar" dir="rtl">';ac=1}g+=`<span class="${c.trim()}" data-aye="${k}">${x} <i>۝${reqem(a)}${nt}</i></span> `}}
- bagla();const yn=sehife.yon||0;sehife.yon=0;
- return ust(`<button class="dug" data-tam aria-label="${t.tam}">${ik('te')}</button><button class="dug" data-qa aria-label="${t.qa}">${ik('ay')}</button>`)+`<main class="qob sat${q.sa}${yn?` cev${yn>0?'n':'e'}`:''}" id="qob"><p class="kim" style="display:flex;justify-content:space-between;margin:0;color:var(--soft);font-size:14px"><span>${surad(L[0][0])}</span><span>${cuzu(...L[0])}. ${t.cuz} · ${t.seh2} ${p}</span></p>
- ${SC.map(([s,a])=>`<div class="sch"><b>${t.sec}: ${surad(s)}, ${a}.</b> ${secAd(s,a)||t.secq}</div>`).join('')}${q.tc?leg('kgxidlmM'):''}<div class="${m?'':'cer'}">${g}</div></main>
+ bagla();return`${SC.map(([s,a])=>`<p class="scq"><b>${t.sec}: ${surad(s)}, ${a}</b> ${secAd(s,a)||t.secq}</p>`).join('')}${q.tc?leg('kgxidlmM'):''}${g}`}
+function sehife(p,hed){const l=st.l;if(!Q.ar||!Q[l]){Promise.all(['ar',l].map(async k=>{Q[k]=Q[k]||await al(`data/q/${k}.json`)})).then(()=>{evvel='';ciz()}).catch(sehv);return gozle()}
+ const b=ayeler(p)[0],[s,a]=hed?[Math.floor(hed/1000),hed%1000]:b,q=st.q;Object.assign(q,{p,s,a,ac:1});save();Sehne.doldur(p/604);
+ return ust(`<button class="dug" data-qa aria-label="${t.qa}">${ik('ay')}</button>`,1,`<button class="qbas" data-qkec aria-label="${t.qkec}"><b>${surad(s)}</b><small>${t.seh2} ${p} · ${cuzu(...b)}. ${t.cuz}</small></button>`)+`<main class="qob sat${q.sa}" id="qob">${sehMetn(p,hed)}</main>
  <div class="dib"><div id="qd">${qDib(p)}</div></div>`}
-const qDib=p=>Ses.k?`<button class="nav" data-dn aria-label="${t.dayan}">${ik('ba',0,20)}</button><button class="nav" data-ky="-1" aria-label="${t.geri}">${ik('ge',0,22)}</button><button class="nav ireli" data-pz><span>${surad(Math.floor(Ses.k/1000))} ${Ses.k%1000}<small>${QARI[qari(Math.floor(Ses.k/1000))]} · ${st.q.sp}×${st.q.tk>1?` · ${st.q.tk>90?'∞':st.q.tk+'×'}`:''}</small></span></button><button class="nav" data-pz aria-label="${Ses.fasile?t.oxut:t.dayan}">${ik(Ses.fasile?'oy':'pa',1,22)}</button><button class="nav" data-ky="1" aria-label="${t.nov}">${ik('ir',0,22)}</button>`
- :`<button class="nav ireli" data-sf="${p+1}" ${p<604?'':'disabled'}>${t.nov}</button><button class="nav" data-oxt aria-label="${t.oxut}">${ik('oy',1,22)}</button><button class="nav" data-sf="${p-1}" ${p>1?'':'disabled'} aria-label="${t.geri}">${ik('ir',0,22)}</button>`;
+const qDib=p=>Ses.k?`<button class="nav" data-dn aria-label="${t.dayan}">${ik('ba',0,18)}</button><button class="nav" data-ky="-1" aria-label="${t.geri}">${ik('ge',0,20)}</button><button class="nav orta" data-pz><span>${surad(Math.floor(Ses.k/1000))} ${Ses.k%1000}<small>${QARI[qari(Math.floor(Ses.k/1000))]}${st.q.sp!==1?` · ${st.q.sp}×`:''}${st.q.tk>1?` · ${st.q.tk>90?'∞':st.q.tk+'×'}`:''}</small></span></button><button class="nav" data-ky="1" aria-label="${t.nov}">${ik('ir',0,20)}</button><button class="nav ireli" data-pz aria-label="${Ses.fasile?t.oxut:t.dayan}">${ik(Ses.fasile?'oy':'pa',1,20)}</button>`
+ :`<button class="nav" data-qmm aria-pressed="${!!st.q.m}" aria-label="${st.q.m?t.mus:t.mea}">${ik('ki',0,20)}</button><button class="nav" data-vr="-1" ${p>1?'':'disabled'} aria-label="${t.geri}">${ik('ge',0,20)}</button><button class="nav orta" data-qkec aria-label="${t.qkec}"><span>${p}<small>/ 604</small></span></button><button class="nav" data-vr="1" ${p<604?'':'disabled'} aria-label="${t.nov}">${ik('ir',0,20)}</button><button class="nav ireli" data-oxt aria-label="${t.oxut}">${ik('oy',1,20)}</button>`;
+// səhifəyə keç: sürüşdürgəc, rəqəm, sürətli keçidlər
+function qKec(){const p=+yol()[1]||st.q.p;ALT.innerHTML=`<div class="vrg" role="dialog" aria-label="${t.qkec}"><div><div class="vb"><h3>${t.qkec}</h3><button class="dug" data-bag aria-label="${t.bagla}">✕</button></div><div class="gd"><input type="range" id="pr" min="1" max="604" value="${p}" aria-label="${t.qp}"><input class="axt" type="number" inputmode="numeric" id="pn" min="1" max="604" value="${p}" aria-label="${t.qp}"></div><p id="pi" style="margin:0 0 14px;color:var(--soft)">${sehAd(p)}</p><button class="nav ireli" style="width:100%" data-pg>${t.get}</button></div></div>`;kecBag()}
+function kecBag(){const pr=$('#pr'),pn=$('#pn');if(!pr)return;pr.oninput=()=>{pn.value=pr.value;$('#pi').textContent=sehAd(+pr.value)};pn.oninput=()=>{const v=+pn.value;if(v>=1&&v<=604){pr.value=v;$('#pi').textContent=sehAd(v)}};pn.onkeydown=e=>{if(e.key==='Enter')$('[data-pg]').click()}}
 // ---- qiraət: ayə rənglənir, səhifə özü çevrilir
 const qari=s=>st.q.rc==='Serif'&&!SM[s]?st.q.rb:st.q.rc;
 const novAye=(k,d)=>{let s=Math.floor(k/1000),a=k%1000+d;if(a<1){s--;if(s<1)return 0;a=E.s[s-1][5]}else if(a>E.s[s-1][5]){s++;a=1;if(s>114)return 0}return s*1000+a};
@@ -165,8 +173,8 @@ function ayeAc(k,ac){const s=Math.floor(k/1000),a=k%1000,v=st.q.i.includes(k),l=
 const ayeMetn=(k,n)=>{const s=Math.floor(k/1000),a=k%1000,x=Q.ar[s-1][a-1],y=Q[st.l][s-1][a-1],z=`(${surad(s)}, ${a})`;return n===0?`${x}\n${z}`:n===1?`${y}\n${z}`:`${x}\n\n${y}\n${z}`};
 const kopya=x=>{const ok=()=>bildir(t.kopb);(navigator.clipboard?.writeText(x)||Promise.reject()).then(ok).catch(()=>{const e=document.createElement('textarea');e.value=x;document.body.append(e);e.select();try{document.execCommand('copy');ok()}catch{}e.remove()})};
 function qAyar(){const q=st.q,b=(k,o)=>`<div class="vf">${o.map(([v,x])=>`<button class="s${String(q[k])===String(v)?' on':''}" data-qk="${k}" data-v="${v}">${x}</button>`).join('')}</div>`;
- ALT.innerHTML=`<div class="vrg" role="dialog" aria-label="${t.qa}"><div><div class="vb"><h3>${t.qa}</h3><button class="dug" data-bag aria-label="${t.bagla}">✕</button></div>${b('m',[[0,t.mus],[1,t.mea]])}
- <div class="vf"><button class="s${q.lz?' on':''}" data-qk="lz" data-v="${q.lz?0:1}">${t.lz}</button><button class="s${q.tc?' on':''}" data-qk="tc" data-v="${q.tc?0:1}">${t.tc}</button></div>
+ ALT.innerHTML=`<div class="vrg" role="dialog" aria-label="${t.qa}"><div><div class="vb"><h3>${t.qa}</h3><button class="dug" data-bag aria-label="${t.bagla}">✕</button></div>${b('m',[[0,t.mus],[1,t.mea]])}<h4>${t.vrq}</h4>${b('vy',t.vrqs.map((x,i)=>[i,x]))}
+ <div class="vf"><button class="s${q.lz?' on':''}" data-qk="lz" data-v="${q.lz?0:1}">${t.lz}</button><button class="s${q.tc?' on':''}" data-qk="tc" data-v="${q.tc?0:1}">${t.tc}</button>${+yol()[1]?`<button class="s" data-tam>${t.tam}</button>`:''}</div>
  <h4>${t.yazi}</h4><div class="vf">${[[1,t.n1],[1.2,t.n2],[1.4,t.n3]].map(([v,x])=>`<button class="s${st.z===v?' on':''}" data-qz="${v}">${x}</button>`).join('')}</div><h4>${t.sat}</h4>${b('sa',t.sats.map((x,i)=>[i,x]))}
  <h4>${t.qari}</h4>${b('rc',Object.entries(QARI))}${q.rc==='Serif'?`<h4>${t.qalqari}</h4>${b('rb',Object.entries(QARI).slice(1))}`:''}<h4>${t.sur}</h4>${b('sp',[.75,1,1.25,1.5].map(x=>[x,x+'×']))}<h4>${t.tkr}</h4>${b('tk',[[1,'1'],[3,'3'],[5,'5'],[10,'10'],[999,'∞']])}</div></div>`}
 // ---- Quranda axtarış və ərəb klaviaturası
@@ -207,10 +215,12 @@ function ciz(){t=T[st.l];document.documentElement.lang=st.l;document.documentEle
  if(!eyni&&p==='quran'&&a[1])$('.sel')?.scrollIntoView({block:'center'});
  if(eyni)$('main')?.classList.add('sakit');evvel=y;ciz.gerime=false;
  const q=$('#q');if(q){q.oninput=axt;q.focus()}const yq=$('#yq');if(yq)yq.oninput=()=>{$('#yn').innerHTML=yerler(yq.value)};
- const sq=$('#sq');if(sq)sq.oninput=()=>{const v=sad(sq.value.trim());document.querySelectorAll('#sl li').forEach((e,i)=>{const x=E.s[i];e.hidden=v&&!(sad(x.slice(1,5).join(' ')).includes(v)||String(i+1)===v)})};
+ const sq=$('#sq');if(sq){const oxu=()=>{const v=sq.value.trim(),m=v.match(/^(\d{1,3})[:., ](\d{1,3})$/),o=[];if(m&&E.s[m[1]-1]&&+m[2]>=1&&+m[2]<=E.s[m[1]-1][5])o.push([`${sehi(+m[1],+m[2])}/${+m[1]*1000+ +m[2]}`,`${surad(+m[1])}, ${+m[2]}`]);if(/^\d+$/.test(v)&&+v>=1&&+v<=604)o.push([+v,`${t.qp} ${+v} · ${sehAd(+v)}`]);return o};
+  sq.oninput=()=>{const v=sad(sq.value.trim()),o=oxu();$('#sqn').innerHTML=o.map(([h,x])=>`<a href="#/quran/${h}">${x}${ik('ir',0,16)}</a>`).join('');document.querySelectorAll('#sl li').forEach((e,i)=>{const x=E.s[i];e.hidden=v&&!(sad(x.slice(1,5).join(' ')).includes(v)||String(i+1)===v)})};
+  sq.onkeydown=e=>{if(e.key==='Enter'){const h=$('#sqn a')||[...document.querySelectorAll('#sl li')].find(x=>!x.hidden)?.firstChild;h?.click()}}}
  const qx=$('#qx');if(qx){qx.oninput=()=>{QS.v=qx.value;clearTimeout(qx.z);qx.z=setTimeout(()=>{$('#qn').innerHTML=qNet()},180)};if(!eyni&&!QS.v)qx.focus()}
  const nf=$('#nf');if(nf)nf.onchange=async()=>{try{const j=JSON.parse(await nf.files[0].text());for(const[k,v]of Object.entries(j.nurdua||j))if(/^\d{4,6}$/.test(k)&&typeof v==='string')st.q.nt[k]=v.slice(0,4000);save();bildir(t.salb);ciz()}catch{bildir(t.seh)}};
- const pr=$('#pr'),pn=$('#pn');if(pr){pr.oninput=()=>{pn.value=pr.value;$('#pi').textContent=sehAd(+pr.value)};pn.oninput=()=>{const v=+pn.value;if(v>=1&&v<=604){pr.value=v;$('#pi').textContent=sehAd(v)}};pn.onkeydown=e=>{if(e.key==='Enter')$('[data-pg]').click()}}}
+}
 addEventListener('scroll',()=>{ciz.y=scrollY},{passive:true});
 setInterval(()=>{const a=$('#nov'),b=$('#qal');if((a||b)&&st.n.lat!=null){const n=novbeti();if(setInterval.k&&setInterval.k!==n.k){setInterval.k=n.k;return ciz()}setInterval.k=n.k;if(a)a.innerHTML=nov();if(b)b.textContent=qalan(n.v)}},15e3);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(st.g!==gunac(new Date)){st.g=gunac(new Date);st.c={};save()}if($('#nov')||$('#qal'))ciz()});
@@ -237,11 +247,11 @@ function bas(e){const b=e.target.closest('button,a,[data-aye],[data-ms]');if(!b)
  if(d.ad)return Ses.adOxu(+d.ad,0);if('adh'in d)return Ses.adOxu(0,1);if(d.so){const s=+d.so;icmal++;get(`#/quran/${sehi(s,1)}/${s*1000+1}`);return ayeOxu(s*1000+1)}
  if('qa'in d)return qAyar();if('oxt'in d)return ayeOxu(st.q.p===+yol()[1]?st.q.s*1000+st.q.a:QM.p[yol()[1]-1][0]*1000+QM.p[yol()[1]-1][1]);if('pz'in d)return Ses.pauza();if('dn'in d)return Ses.dur();if(d.ky){const n=novAye(Ses.k,+d.ky);return n&&ayeOxu(n)}
  if(d.qk){const k=d.qk;st.q[k]=k==='rc'||k==='rb'?d.v:+d.v;save();if(Ses.k&&(k==='rc'||k==='rb'))Ses.oxu(Ses.k,qari(Math.floor(Ses.k/1000)),st.q.sp,st.q.tk);if(k==='sp')Ses.suret(+d.v);const y=scrollY;ciz();scrollTo(0,y);return qAyar()}if(d.qz){st.z=+d.qz;save();ciz();return qAyar()}
- if(d.af){const k=+d.ak,f=d.af,q=st.q;if(f==='oxu')return ayeOxu(k);if(f==='isr'){q.i=q.i.includes(k)?q.i.filter(x=>x!==k):[k,...q.i];save();return ayeAc(k)}if(f==='pay'){const x=ayeMetn(k,2);return navigator.share?navigator.share({text:x}).catch(e=>{if(e.name!=='AbortError')kopya(x)}):kopya(x)}return ayeAc(k,b.classList.contains('on')?'':f)}
+ if(d.af){const k=+d.ak,f=d.af,q=st.q;if(f==='oxu')return ayeOxu(k);if(f==='isr'){q.i=q.i.includes(k)?q.i.filter(x=>x!==k):[k,...q.i];save();return ayeAc(k)}if(f==='pay'){const x=ayeMetn(k,2);return EV?Tetbiq.paylas(x):navigator.share?navigator.share({text:x}).catch(e=>{if(e.name!=='AbortError')kopya(x)}):kopya(x)}return ayeAc(k,b.classList.contains('on')?'':f)}
  if(d.kp)return kopya(ayeMetn(+d.ak,+d.kp));if(d.qs){const v=$('#qy').value.trim();if(v)st.q.nt[d.qs]=v;else delete st.q.nt[d.qs];save();const y=scrollY;ciz();scrollTo(0,y);return ayeAc(+d.qs)}
- if('cx'in d){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({nurdua:st.q.nt},null,1)],{type:'application/json'}));a.download='nurdua-qeydler.json';a.click();return}
+ if('cx'in d){if(EV)return Tetbiq.saxla('nurdua-qeydler.json',JSON.stringify({nurdua:st.q.nt},null,1));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({nurdua:st.q.nt},null,1)],{type:'application/json'}));a.download='nurdua-qeydler.json';a.click();return}
  if('klv'in d){QS.k=!QS.k;return ciz()}if(d.hk){QS.v=d.hk==='sil'?QS.v.slice(0,-1):QS.v+d.hk;$('#qx').value=QS.v;$('#qn').innerHTML=qNet();return}
- if('tam'in d){const on=document.body.classList.toggle('tam');try{on?document.documentElement.requestFullscreen?.().catch(()=>{}):document.fullscreenElement&&document.exitFullscreen()}catch{}return}
+ if('tam'in d){ALT.innerHTML='';const on=document.body.classList.toggle('tam');try{on?document.documentElement.requestFullscreen?.().catch(()=>{}):document.fullscreenElement&&document.exitFullscreen()}catch{}return}
  if('geri'in d)return geri();if('ev'in d){icmal=0;return get('#/')}if(d.get){icmal++;return get('#/'+d.get)}
  if(d.bas){delete st.y[d.bas];for(const[,x]of S[d.bas])for(const i of x)delete st.c[i];save();icmal++;return get(`#/s/${d.bas}/0/0`)}
  if(d.kbas){st.kb[d.kbas]=0;save();icmal++;return get(`#/kubra/${d.kbas}/1`)}
@@ -258,13 +268,23 @@ function bas(e){const b=e.target.closest('button,a,[data-aye],[data-ms]');if(!b)
  if(d.pm){const[g,k]=d.pm.split('.'),o=st.n[g];o[k]=Math.max(g==='d'?-60:0,Math.min(g==='d'?60:k==='m'?8:24,(o[k]||0)+ +d.v));save();return ciz()}
  if('gps'in d)return gps();if(d.yer){const c=YR.c[+d.yer];return yerSec(c[1],c[2],+d.yer)}
  if(d.gn)return get('#/namaz'+(+d.gn?'/'+d.gn:''),1);
- if(d.qt){st.q.t=d.qt;save();qurAna.a=1;return ciz()}if('pg'in d){icmal++;return get('#/quran/'+Math.max(1,Math.min(604,+$('#pn').value||1)))}
- if(d.sf){sehife.yon=+d.sf>st.q.p?1:-1;Ses.dur();return get('#/quran/'+d.sf,1)}}
+ if(d.qt){st.q.t=d.qt;save();qurAna.a=1;return ciz()}if('pg'in d){const v=Math.max(1,Math.min(604,+$('#pn').value||1)),ic=+yol()[1];ALT.innerHTML='';if(!ic)icmal++;Ses.dur();return get('#/quran/'+v,ic?1:0)}
+ if(d.vr)return varaq(+d.vr);if('qkec'in d)return qKec();if('qmm'in d){st.q.m=st.q.m?0:1;save();ciz();return scrollTo(0,0)}}
 A.addEventListener('click',bas);ALT.addEventListener('click',bas);
-// Quran səhifəsini barmaqla çevir: müshəf kimi sağa çəkəndə növbəti səhifə
-let tx=null;A.addEventListener('touchstart',e=>{const p=e.touches[0];tx=$('#qob')&&e.touches.length===1?[p.clientX,p.clientY]:null},{passive:true});
-A.addEventListener('touchend',e=>{if(!tx)return;const p=e.changedTouches[0],x=p.clientX-tx[0],y=p.clientY-tx[1],n=st.q.p+(x>0?1:-1);tx=null;if(Math.abs(x)>70&&Math.abs(y)<45&&n>0&&n<605){sehife.yon=x>0?1:-1;Ses.dur();get('#/quran/'+n,1)}},{passive:true});
+// Quran səhifəsini barmaqla çevir: səhifə barmağın altınca gedir. Sola = irəli, sağa = geri (ayarda dəyişir)
+const V1=(()=>{let b=null,dx=0,yan=null,n=0,mas=0;const yn=()=>st.q.vy?-1:1,az=matchMedia('(prefers-reduced-motion:reduce)');
+ const cek=d=>{const q=$('#qob');if(!q)return 0;n=st.q.p+d;if(n<1||n>604){n=0;return 0}yan?.remove();const r=q.getBoundingClientRect();yan=document.createElement('main');yan.className=q.className+' yan';yan.innerHTML=sehMetn(n);yan.setAttribute('aria-hidden','true');yan.style.cssText=`top:${$('.ust').offsetHeight}px;left:${r.left}px;width:${r.width}px`;A.append(yan);mas=innerWidth;yan.d=d;return 1};
+ const qoy=(x,s)=>{const q=$('#qob');if(!q)return;q.style.transition=s?`transform ${s}ms cubic-bezier(.2,.7,.2,1)`:'none';q.style.transform=`translateX(${x}px)`;if(yan){yan.style.transition=q.style.transition;yan.style.transform=`translateX(${x+yan.d*yn()*mas}px)`}};
+ const bit=(get1,s=230)=>{const y=yan,h=n,d=y?.d;qoy(get1?-d*yn()*mas:0,s);mesgul=1;setTimeout(()=>{mesgul=0;y?.remove();if(yan===y)yan=null;if(get1){Ses.dur();get('#/quran/'+h,1)}else{const q=$('#qob');if(q)q.style.cssText=''}},s)};let mesgul=0;
+ A.addEventListener('touchstart',e=>{if(mesgul)return;const p=e.touches[0];b=$('#qob')&&e.touches.length===1&&e.target.closest('#qob')&&p.clientX>18&&p.clientX<innerWidth-18?[p.clientX,p.clientY,e.timeStamp,0]:null;dx=0},{passive:true});
+ A.addEventListener('touchmove',e=>{if(!b)return;const p=e.touches[0],x=p.clientX-b[0],y=p.clientY-b[1];if(!b[3]){if(Math.abs(y)>10&&Math.abs(y)>Math.abs(x)){b=null;return}if(Math.abs(x)<10)return;b[3]=1}if(e.cancelable)e.preventDefault();dx=x;const d=-Math.sign(x)*yn();if(d&&yan?.d!==d){yan?.remove();yan=null;cek(d)}qoy(n?x:x*.25)},{passive:false});
+ const son=e=>{if(!b||!b[3]){b=null;return}const v=Math.abs(dx)/(e.timeStamp-b[2]);b=null;bit(!!n&&!!yan&&(Math.abs(dx)>innerWidth*.28||v>.45&&Math.abs(dx)>30),Math.abs(dx)<4?1:220)};
+ A.addEventListener('touchend',son);A.addEventListener('touchcancel',()=>{if(b&&b[3])bit(false);b=null});
+ return d=>{if(mesgul||!cek(d))return;if(az.matches){yan.remove();yan=null;Ses.dur();return get('#/quran/'+n,1)}qoy(0);yan.offsetWidth;bit(true,260)}})();
+const varaq=d=>V1(d);
+addEventListener('keydown',e=>{if(!$('#qob')||ALT.firstChild||/INPUT|TEXTAREA/.test(e.target.tagName))return;const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d)varaq(st.q.vy?-d:d)});
 addEventListener('popstate',()=>{ciz.gerime=true});
 addEventListener('hashchange',ciz);
+if(/[?&]yukle/.test(location.search)&&!location.hash)history.replaceState(null,'',location.pathname+'#/yukle');
 al('data/dualar.json').then(j=>{D=j.d;S=j.s;KX={k:j.k,g:j.g};KP=j.kp;ciz();if(!E)Promise.all([al('data/esma.json'),al('data/qm.json'),al('data/sm.json')]).then(([a,b,c])=>{E=a;QM=b;SM=c;if(!yol().length&&st.q.ac)ciz()}).catch(()=>{})}).catch(()=>{t=T[st.l];sehv()});
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(!EV&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
