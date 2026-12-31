@@ -34,7 +34,7 @@ const Mescid=(()=>{const R=Math.PI/180,KS={};let IN=null,w=null,me=null,L=[],hal
  function ic(){const x=mt(),dg=`<button class="nav ireli" data-mtap>${x.yen}</button>`,sh=st.n.lat!=null?`<button class="nav" data-mseh>${x.seh}</button>`:'';
   if(!hal)return`<div class="mbos"><div class="mik">${ik('me',0,56)}</div><p>${x.izn}</p><button class="nav ireli" data-mtap>${x.bas}</button>${sh}</div>`;
   if(hal==='ax')return`<div class="mbos"><div class="mik ax">${ik('me',0,56)}</div><p role="status">${x.ax}</p>${sh}</div>`;
-  if(hal!=='var')return`<div class="mbos"><div class="mik">${ik('me',0,56)}</div><p role="alert">${x[hal]}</p>${dg}${hal==='ned'?'':sh}</div>`;
+  if(hal!=='var')return`<div class="mbos"><div class="mik">${ik('me',0,56)}</div><p role="alert">${x[hal]}</p>${hal!=='ned'&&YAL?`<button class="nav ireli" data-yac="${hal==='ret'?'izn':'gps'}">${hal==='ret'?YM[st.l].ia:YM[st.l].gy}</button>`:''}${dg}${hal==='ned'?'':sh}</div>`;
   const c=sec||L[0],i=ist(me.a,me.o,c.a,c.o),ad=y=>y.ad?esc(y.ad):`${x.men} <small class="as">${x.adsiz}</small>`;
   return`<section class="mhr"><div><small>${c===L[0]?x.yax:x.sec}</small><b>${ad(c)}</b><span class="mm">${uz(c.m)}<small>${deq(c.m)}</small></span></div><svg id="mok" data-i="${i}" viewBox="-24 -24 48 48" aria-hidden="true" style="transform:rotate(${i-(bas||0)}deg)"><path d="M0-19 13 15 0 8-13 15Z"/></svg><a class="nav" href="${xt(c)}" target="_blank" rel="noopener">${x.yol}</a></section>
   ${radar(c)}<p class="bg1 mdq">${me.gps?`${x.dq}: ±${Math.round(me.dq)} ${x.m}`:`${x.ad2}: ${esc(st.n.ad||'')}`}</p>${icaze()&&bas==null&&me.gps&&matchMedia('(pointer:coarse)').matches?`<button class="nav mkm" data-kmp>${x.kmp}</button>`:''}${me.gps?'':`<button class="nav mkm" data-mtap>${x.bas}</button>`}

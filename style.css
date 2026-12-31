@@ -185,3 +185,7 @@ body:has(#nl-badge-frame) .dib{padding-bottom:66px}body:has(#nl-badge-frame) .vr
 .yks{display:grid;gap:14px;padding:0 0 26px;margin-bottom:22px;border-bottom:1px solid var(--line)}.yks:last-child{border:0}.yks>*{margin:0;min-width:0}.yks p{font-size:15px;line-height:1.5;color:var(--soft)}.yks h3{font:600 21px/1.25 var(--serif)}.yks h4{font-size:16px;margin-top:6px}.yka{display:flex;gap:16px;align-items:center}.yka img{border-radius:18px}.yka small{color:var(--soft);font-size:14px;line-height:1.45}.yks ol{padding-left:1.35em;display:grid;gap:8px;font-size:15.5px;line-height:1.45}.yks a.nav{text-decoration:none}.yks video{width:100%;max-width:300px;aspect-ratio:9/16;border-radius:20px;background:#000;justify-self:center}
 
 .tnd{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--key);font-weight:600;font-size:15.5px}.tnd svg{fill:currentColor;stroke:none}
+
+/* Quran səhifəsi dəyişəndə heç bir əlavə animasiya olmasın */
+main.qob,main.qob.yan{animation:none!important}
+.yrv p{margin:0 0 18px;font-size:16px;line-height:1.5}.yrv p small{color:var(--soft);font-size:14.5px}.yrv .nav{width:100%;margin-top:10px}.axt1{animation:syk 1s ease-in-out infinite alternate}

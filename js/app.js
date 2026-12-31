@@ -208,12 +208,12 @@ function novDua(d){const{ids,n,h,son}=SR;if(n+d>=ids.length)return son?get(son,1
 // ---- yol və çəkmə
 const yolu=()=>location.hash;
 const yol=()=>yolu().replace(/^#\/?/,'').split('/').filter(Boolean);
-const YER={};let evvel='';
+const YER={};let evvel='',yerG=null;
 function ciz(){t=T[st.l];document.documentElement.lang=st.l;document.documentElement.style.setProperty('--z',st.z);ALT.innerHTML='';tema();
  const[p,...a]=yol(),y=yolu();if(evvel!==y)YER[evvel]=ciz.y||0;
  A.innerHTML=(V[p]||V.ana)(...a);const eyni=evvel===y;window.scrollTo(0,eyni?ciz.y||0:ciz.gerime?YER[y]||0:0);
  if(!eyni&&p==='quran'&&a[1])$('.sel')?.scrollIntoView({block:'center'});
- if(eyni)$('main')?.classList.add('sakit');evvel=y;ciz.gerime=false;
+ if(yerG&&!yerG.sakit){if(eyni)yerV(yerG.hal||'ax');else if(yerG.hal)yerG=null}if(eyni)$('main')?.classList.add('sakit');evvel=y;ciz.gerime=false;
  const q=$('#q');if(q){q.oninput=axt;q.focus()}const yq=$('#yq');if(yq)yq.oninput=()=>{$('#yn').innerHTML=yerler(yq.value)};
  const sq=$('#sq');if(sq){const oxu=()=>{const v=sq.value.trim(),m=v.match(/^(\d{1,3})[:., ](\d{1,3})$/),o=[];if(m&&E.s[m[1]-1]&&+m[2]>=1&&+m[2]<=E.s[m[1]-1][5])o.push([`${sehi(+m[1],+m[2])}/${+m[1]*1000+ +m[2]}`,`${surad(+m[1])}, ${+m[2]}`]);if(/^\d+$/.test(v)&&+v>=1&&+v<=604)o.push([+v,`${t.qp} ${+v} · ${sehAd(+v)}`]);return o};
   sq.oninput=()=>{const v=sad(sq.value.trim()),o=oxu();$('#sqn').innerHTML=o.map(([h,x])=>`<a href="#/quran/${h}">${x}${ik('ir',0,16)}</a>`).join('');document.querySelectorAll('#sl li').forEach((e,i)=>{const x=E.s[i];e.hidden=v&&!(sad(x.slice(1,5).join(' ')).includes(v)||String(i+1)===v)})};
@@ -232,9 +232,23 @@ function axt(){const q=sad($('#q').value.trim());if(q.length<2){$('#nt').innerHT
  $('#nt').innerHTML=r.length?`<ul class="sira">${r.map(([i])=>dua(i,'#/d/'+i)).join('')}</ul>`:`<p style="color:var(--soft);margin-top:22px">${t.yox}</p>`}
 function yerler(v){const q=sad(v.trim()),R=[];YR.c.forEach((c,i)=>{if(q?sad(c[0]).startsWith(q):i<12)R.push(i)});if(q&&R.length<8)YR.c.forEach((c,i)=>{if(R.length<30&&!R.includes(i)&&sad(c[0]).includes(q))R.push(i)});
  let RN;try{RN=new Intl.DisplayNames([st.l],{type:'region'})}catch{}return R.length?`<div class="siy">${R.slice(0,30).map(i=>`<button data-yer="${i}"><span>${esc(YR.c[i][0])}</span><span style="color:var(--soft);font-size:14px">${RN?RN.of(YR.c[i][4]):YR.c[i][4]}</span></button>`).join('')}</div>`:`<p class="bg1">${t.yox}</p>`}
-function yerSec(lat,lon,i,gps){const c=YR.c[i],o=c[4];if(st.n.o!==o){st.n.usul='';st.n.d={}}Object.assign(st.n,{lat,lon,ad:c[0],o,tz:gps&&CTZ?CTZ:YR.z[c[3]]});save();ciz.gerime=true;get('#/namaz',1)}
-function gps(){const m=$('#ym'),x=()=>{m.textContent=t.yerx};if(!navigator.geolocation)return x();m.textContent=t.axtarir;
- navigator.geolocation.getCurrentPosition(p=>{const{latitude:a,longitude:b}=p.coords;let k=0,mn=1e9;YR.c.forEach((c,i)=>{const d=(c[1]-a)**2+((c[2]-b)*Math.cos(a*Math.PI/180))**2;if(d<mn){mn=d;k=i}});yerSec(+a.toFixed(3),+b.toFixed(3),k,1)},x,{timeout:15000,maximumAge:6e5})}
+function yerSec(lat,lon,i,gps,qal){const c=YR.c[i],o=c[4];if(st.n.o!==o){st.n.usul='';st.n.d={}}Object.assign(st.n,{lat,lon,ad:c[0],o,tz:gps&&CTZ?CTZ:YR.z[c[3]],gps:gps?1:0,sor:1});save();if(qal)return ciz();ciz.gerime=true;get('#/namaz',1)}
+// Yer: tətbiqdə Android-in öz sistemi (Tetbiq.yerAl → yerCavab), brauzerdə navigator.geolocation
+const YM={az:{b:'Yerin',a:'Namaz vaxtları və ən yaxın məscid üçün.',s:'Telefonda yer (GPS) sönülüdür. Yandır və bura qayıt, qalanını özüm edəcəyəm.',gy:'GPS-i yandır',ia:'İcazə ayarını aç',e:'Siyahıdan özüm seçim',ok:'Yerin tapıldı',ri:'Yerə icazə verilməyib. Ayarda «Yer» icazəsini aç və bura qayıt.'},tr:{b:'Konumun',a:'Namaz vakitleri ve en yakın cami için.',s:'Telefonda konum (GPS) kapalı. Aç ve buraya dön, gerisi otomatik.',gy:'GPS’i aç',ia:'İzin ayarını aç',e:'Listeden kendim seçeyim',ok:'Konumun bulundu',ri:'Konum izni verilmedi. Ayarlarda “Konum” iznini aç ve buraya dön.'},en:{b:'Your location',a:'For prayer times and the nearest mosque.',s:'Location (GPS) is off on your phone. Turn it on and come back; the rest is automatic.',gy:'Turn on GPS',ia:'Open permission settings',e:'Choose from the list',ok:'Location found',ri:'Location isn’t allowed. Turn on the Location permission in settings and come back.'},ru:{b:'Ваше местоположение',a:'Для времени намаза и ближайшей мечети.',s:'Геолокация (GPS) на телефоне выключена. Включите её и вернитесь, остальное произойдёт само.',gy:'Включить GPS',ia:'Открыть настройки разрешений',e:'Выбрать из списка',ok:'Место найдено',ri:'Доступ к местоположению закрыт. Включите разрешение «Местоположение» в настройках и вернитесь.'}};
+const YAL=EV&&typeof Tetbiq.yerAl==='function';// yerG: gözlənilən sorğu: {sakit, qal}
+function yerV(hal){const x=YM[st.l],m=MT[st.l];if(yerG?.sakit)return;const dg=hal==='sonuk'&&YAL?`<button class="nav ireli" data-yac="gps">${x.gy}</button>`:hal==='ret'&&YAL?`<button class="nav ireli" data-yac="izn">${x.ia}</button>`:hal!=='ax'?`<button class="nav ireli" data-gps>${m.yen}</button>`:'';
+ ALT.innerHTML=`<div class="vrg yrv" role="dialog" aria-label="${x.b}"><div><div class="vb"><h3>${x.b}</h3><button class="dug" data-bag aria-label="${t.bagla}">✕</button></div><p role="status"${hal==='ax'?' class="axt1"':''}>${hal==='ax'?`${m.ax}<br><small>${x.a}</small>`:hal==='sonuk'?x.s:hal==='ret'?(YAL?x.ri:m.ret):m.xet}</p>${dg}<button class="nav" data-yel>${x.e}</button></div></div>`}
+function yerCavab(hal,a,b){const g=yerG;if(!g)return;if(hal!=='ok'){yerV(hal);if(g.sakit)yerG=null;else g.hal=hal;return}
+ yerG=null;a=+(+a).toFixed(3);b=+(+b).toFixed(3);let k=0,mn=1e9;YR.c.forEach((c,i)=>{const d=(c[1]-a)**2+((c[2]-b)*Math.cos(a*Math.PI/180))**2;if(d<mn){mn=d;k=i}});
+ if(g.sakit&&st.n.lat!=null&&Math.hypot(st.n.lat-a,(st.n.lon-b)*Math.cos(a*Math.PI/180))*111<8)return;if(!g.sakit)ALT.innerHTML='';yerSec(a,b,k,1,g.qal);if(!g.sakit)bildir(`${YM[st.l].ok}: ${st.n.ad}`)}
+window.yerCavab=yerCavab;
+const yerYuk=()=>al('data/yer.json').then(j=>{YR=j});
+// tətbiq ilk dəfə açılanda yeri soruş; sonrakı açılışlarda (yer GPS-dən götürülübsə) səssizcə yenilə
+function yerIlk(){if(!YAL)return;if(!st.n.sor){st.n.sor=1;save();gps({qal:1})}else if(st.n.gps)gps({sakit:1,qal:1})}
+function gps(o={}){yerG={qal:o.qal,sakit:o.sakit};yerV('ax');const al=()=>{if(YAL)return Tetbiq.yerAl(!!o.sakit);if(!navigator.geolocation)return yerCavab('xet');
+  navigator.geolocation.getCurrentPosition(p=>yerCavab('ok',p.coords.latitude,p.coords.longitude),e=>yerCavab(e.code===1?'ret':'xet'),{timeout:15000,maximumAge:6e5})};YR?al():yerYuk().then(al).catch(()=>yerCavab('xet'))}
+// ayardan qayıdanda özü yenidən yoxlasın
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&YAL&&yerG&&!yerG.sakit&&/ret|sonuk/.test(yerG.hal||'')){const q=yerG.qal;setTimeout(()=>gps({qal:q}),400)}});
 const get=(h,r)=>{r?location.replace(h):location.hash=h};
 let icmal=0;
 function geri(){ciz.gerime=true;const[p,a,b]=yol();if(icmal>0){icmal--;history.back()}else get(p==='elifba'&&a?'#/elifba':p==='s'?'#/b/'+a:p==='f'?'#/fav':p==='kubra'&&b?'#/kubra/'+a:p==='kubra'&&a?'#/kubra':p==='quran'&&a?'#/quran':/^(hesab|ay)$/.test(p)?'#/namaz':'#/',1)}
@@ -242,7 +256,7 @@ const isiq=e=>{const s=e.target.closest?.('.ses');if(!s)return;const r=s.getBoun
 A.addEventListener('pointerdown',isiq,{passive:true});A.addEventListener('pointermove',isiq,{passive:true});
 function bas(e){const b=e.target.closest('button,a,[data-aye],[data-ms]');if(!b)return;const d=b.dataset;
  if(b.tagName==='A'){if(b.hash&&b.target!=='_blank')icmal++;return}
- if(d.aye)return ayeAc(+d.aye);if('bag'in d){ALT.innerHTML='';return}
+ if(d.aye)return ayeAc(+d.aye);if('bag'in d){if(yerG?.hal)yerG=null;ALT.innerHTML='';return}
  if(elifbaBas(d)||Mescid.bas(d))return;if('tnd'in d){const v=$('#tn video');v.scrollIntoView({block:'center',behavior:'smooth'});return v.play().catch(()=>{})}if('mes'in d){icmal++;get('#/mescid');return Mescid.tap()}
  if(d.ad)return Ses.adOxu(+d.ad,0);if('adh'in d)return Ses.adOxu(0,1);if(d.so){const s=+d.so;icmal++;get(`#/quran/${sehi(s,1)}/${s*1000+1}`);return ayeOxu(s*1000+1)}
  if('qa'in d)return qAyar();if('oxt'in d)return ayeOxu(st.q.p===+yol()[1]?st.q.s*1000+st.q.a:QM.p[yol()[1]-1][0]*1000+QM.p[yol()[1]-1][1]);if('pz'in d)return Ses.pauza();if('dn'in d)return Ses.dur();if(d.ky){const n=novAye(Ses.k,+d.ky);return n&&ayeOxu(n)}
@@ -266,7 +280,7 @@ function bas(e){const b=e.target.closest('button,a,[data-aye],[data-ms]');if(!b)
  if(d.ac){st[d.ac]=st[d.ac]?0:1;if(!st.o&&!st.m)st[d.ac==='o'?'m':'o']=1;save();return ciz()}
  if(d.n){st.n[d.n]=d.n==='asr'?+d.v:d.v;save();return ciz()}
  if(d.pm){const[g,k]=d.pm.split('.'),o=st.n[g];o[k]=Math.max(g==='d'?-60:0,Math.min(g==='d'?60:k==='m'?8:24,(o[k]||0)+ +d.v));save();return ciz()}
- if('gps'in d)return gps();if(d.yer){const c=YR.c[+d.yer];return yerSec(c[1],c[2],+d.yer)}
+ if('gps'in d)return gps(yerG||{});if(d.yac)return Tetbiq.yerAyar(d.yac);if('yel'in d){yerG=null;ALT.innerHTML='';if(yol()[0]!=='yer'){icmal++;get('#/yer')}return}if(d.yer){const c=YR.c[+d.yer];return yerSec(c[1],c[2],+d.yer)}
  if(d.gn)return get('#/namaz'+(+d.gn?'/'+d.gn:''),1);
  if(d.qt){st.q.t=d.qt;save();qurAna.a=1;return ciz()}if('pg'in d){const v=Math.max(1,Math.min(604,+$('#pn').value||1)),ic=+yol()[1];ALT.innerHTML='';if(!ic)icmal++;Ses.dur();return get('#/quran/'+v,ic?1:0)}
  if(d.vr)return varaq(+d.vr);if('qkec'in d)return qKec();if('qmm'in d){st.q.m=st.q.m?0:1;save();ciz();return scrollTo(0,0)}}
@@ -286,5 +300,5 @@ addEventListener('keydown',e=>{if(!$('#qob')||ALT.firstChild||/INPUT|TEXTAREA/.t
 addEventListener('popstate',()=>{ciz.gerime=true});
 addEventListener('hashchange',ciz);
 if(/[?&]yukle/.test(location.search)&&!location.hash)history.replaceState(null,'',location.pathname+'#/yukle');
-al('data/dualar.json').then(j=>{D=j.d;S=j.s;KX={k:j.k,g:j.g};KP=j.kp;ciz();if(!E)Promise.all([al('data/esma.json'),al('data/qm.json'),al('data/sm.json')]).then(([a,b,c])=>{E=a;QM=b;SM=c;if(!yol().length&&st.q.ac)ciz()}).catch(()=>{})}).catch(()=>{t=T[st.l];sehv()});
+al('data/dualar.json').then(j=>{D=j.d;S=j.s;KX={k:j.k,g:j.g};KP=j.kp;ciz();yerIlk();if(!E)Promise.all([al('data/esma.json'),al('data/qm.json'),al('data/sm.json')]).then(([a,b,c])=>{E=a;QM=b;SM=c;if(!yol().length&&st.q.ac)ciz()}).catch(()=>{})}).catch(()=>{t=T[st.l];sehv()});
 if(!EV&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
