@@ -243,7 +243,7 @@ A.addEventListener('pointerdown',isiq,{passive:true});A.addEventListener('pointe
 function bas(e){const b=e.target.closest('button,a,[data-aye],[data-ms]');if(!b)return;const d=b.dataset;
  if(b.tagName==='A'){if(b.hash&&b.target!=='_blank')icmal++;return}
  if(d.aye)return ayeAc(+d.aye);if('bag'in d){ALT.innerHTML='';return}
- if(elifbaBas(d)||Mescid.bas(d))return;if('mes'in d){icmal++;get('#/mescid');return Mescid.tap()}
+ if(elifbaBas(d)||Mescid.bas(d))return;if('tnd'in d){const v=$('#tn video');v.scrollIntoView({block:'center',behavior:'smooth'});return v.play().catch(()=>{})}if('mes'in d){icmal++;get('#/mescid');return Mescid.tap()}
  if(d.ad)return Ses.adOxu(+d.ad,0);if('adh'in d)return Ses.adOxu(0,1);if(d.so){const s=+d.so;icmal++;get(`#/quran/${sehi(s,1)}/${s*1000+1}`);return ayeOxu(s*1000+1)}
  if('qa'in d)return qAyar();if('oxt'in d)return ayeOxu(st.q.p===+yol()[1]?st.q.s*1000+st.q.a:QM.p[yol()[1]-1][0]*1000+QM.p[yol()[1]-1][1]);if('pz'in d)return Ses.pauza();if('dn'in d)return Ses.dur();if(d.ky){const n=novAye(Ses.k,+d.ky);return n&&ayeOxu(n)}
  if(d.qk){const k=d.qk;st.q[k]=k==='rc'||k==='rb'?d.v:+d.v;save();if(Ses.k&&(k==='rc'||k==='rb'))Ses.oxu(Ses.k,qari(Math.floor(Ses.k/1000)),st.q.sp,st.q.tk);if(k==='sp')Ses.suret(+d.v);const y=scrollY;ciz();scrollTo(0,y);return qAyar()}if(d.qz){st.z=+d.qz;save();ciz();return qAyar()}

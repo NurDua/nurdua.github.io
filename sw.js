@@ -1,5 +1,5 @@
 // İnternet varsa həmişə təzə səhifə, yoxdursa yaddaşdakı. Video və APK yaddaşa yığılmır.
-const K='nur10';
+const K='nur11';
 addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(K).then(c=>c.addAll(['./','fonts/fonts.css','manifest.webmanifest','ikon/192.png','data/dualar.json','data/esma.json','data/qm.json','data/sm.json','data/yer.json','style.css','js/metn.js','js/vaxt.js','js/sehne.js','js/tecvid.js','js/ses.js','js/mescid.js','js/yukle.js','data/mescid/i.json','js/elifba.js','data/elifba.json','js/app.js'])))});
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==K).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{
