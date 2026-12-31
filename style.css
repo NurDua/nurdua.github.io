@@ -189,3 +189,13 @@ body:has(#nl-badge-frame) .dib{padding-bottom:66px}body:has(#nl-badge-frame) .vr
 /* Quran səhifəsi dəyişəndə heç bir əlavə animasiya olmasın */
 main.qob,main.qob.yan{animation:none!important}
 .yrv p{margin:0 0 18px;font-size:16px;line-height:1.5}.yrv p small{color:var(--soft);font-size:14.5px}.yrv .nav{width:100%;margin-top:10px}.axt1{animation:syk 1s ease-in-out infinite alternate}
+
+/* İksiri Azam */
+.ikn svg{width:84px;height:84px}.ikoxu #app{height:100dvh;overflow:hidden;display:flex;flex-direction:column}.ikr{flex:1;min-height:0;display:flex;flex-direction:column;padding-bottom:calc(92px + env(safe-area-inset-bottom))!important;width:100%}
+.ikb{display:flex;justify-content:space-between;gap:12px;font-size:15px}.ikb b{font-weight:600}.ikb span{color:var(--soft);font-variant-numeric:tabular-nums}.ikd{display:flex;gap:4px;margin-top:9px}.ikd i{flex:1;height:4px;border-radius:3px;background:var(--line)}.ikd .on{background:var(--nur)}
+#iks{position:relative;flex:1;min-height:0;overflow:hidden;cursor:pointer;touch-action:pan-y;margin:0 -20px}.ikk{position:absolute;inset:0;overflow-y:auto;display:flex;flex-direction:column;padding:10px 20px;text-align:center}.ikk>div{margin:auto 0;width:100%}
+.ikk .ar{margin:0;font-size:calc(38px*var(--z));line-height:1.75}.ikk .ar .on{font-size:.56em;line-height:1.75}.ikk .lat{margin:12px 0 0;font-size:calc(25px*var(--z));line-height:1.35}.ikk .lat .on{font-size:.66em;line-height:1.45;margin-bottom:4px}.ikk.uzun .ar{font-size:calc(28px*var(--z))}.ikk.uzun .lat{font-size:calc(20px*var(--z))}.ikk .men{margin-top:14px;padding-top:14px}.lat .r{color:var(--nur)}[data-t=iksir] .lat .r{color:#ffd166}
+@media(prefers-reduced-motion:no-preference){.ikk.gir{animation:ikg .4s cubic-bezier(.2,.8,.3,1)}.ikk.qay{animation:ikq .35s cubic-bezier(.2,.8,.3,1)}.ikk.cix{animation:ikc .38s ease-in forwards;pointer-events:none}}@keyframes ikg{from{transform:translateY(45%);opacity:0}}@keyframes ikq{from{transform:translateY(-45%);opacity:0}}@keyframes ikc{to{transform:translateY(-70%) scale(.93);opacity:0}}
+.ikoxu .dib{padding-top:18px}#ikq{display:flex;gap:10px;max-width:520px;margin:auto;pointer-events:auto}#ikq .nav{flex:1}#ikq .nav:first-child{flex:none;width:56px;min-width:56px;padding:0}#ikq .ireli{flex:1.7}#ikq [aria-pressed=true]{border-color:var(--nur);color:var(--nur)}
+.ikb span{white-space:nowrap}
+.ikn{display:flex;justify-content:center}

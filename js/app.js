@@ -35,7 +35,7 @@ const indiKer=b=>{const n=Date.now();return kerah(b).find(x=>n>=x[1]&&n<x[2])};
 // ---- tema
 const TR={nur:'#f3f5f0',iksir:'#35080f',yarpaq:'#f2eadb',gece:'#16203a'};
 function gecedir(){if(st.n.lat!=null){const b=vaxt(),n=Date.now();return n<b.gun||n>b.bat}const h=new Date().getHours();return h<7||h>=19}
-function tema(){const g=TR[st.t]?st.t:gecedir()?'gece':'nur';document.documentElement.dataset.t=g;const y=yol();const tf=document.body.classList.contains('tam')&&y[0]==='quran';if(Ses.k&&!(y[0]==='quran'&&+y[1]))Ses.dur();if(Ses.ad&&y[0]!=='esma')Ses.dur();if(y[0]!=='mescid')Mescid.dayan();document.body.className=y[0]==='quran'&&y[1]?'quran'+(tf?' tam':''):/^[sfd]$/.test(y[0])||y[0]==='kubra'&&y[2]?'oxuma':'';$('[name=theme-color]').content=TR[g];if(EV)Tetbiq.reng(TR[g]);Sehne.qur(g)}
+function tema(){const g=TR[st.t]?st.t:gecedir()?'gece':'nur';document.documentElement.dataset.t=g;const y=yol();const tf=document.body.classList.contains('tam')&&y[0]==='quran';if(Ses.k&&!(y[0]==='quran'&&+y[1]))Ses.dur();if(Ses.ad&&y[0]!=='esma')Ses.dur();if(y[0]!=='mescid')Mescid.dayan();if(!(y[0]==='iksir'&&y[1]))Iks.dur();document.body.className=y[0]==='quran'&&y[1]?'quran'+(tf?' tam':''):/^[sfd]$/.test(y[0])||y[0]==='kubra'&&y[2]?'oxuma':y[0]==='iksir'&&y[1]?'oxuma ikoxu':'';$('[name=theme-color]').content=TR[g];if(EV)Tetbiq.reng(TR[g]);Sehne.qur(g)}
 const bugunSay=()=>Object.keys(st.c).filter(i=>st.c[i]>=(D?.[i]?.c?hd(i):1)).length;
 // ---- mətnlər
 const qisa=s=>{const w=s.split(' ');return w.length>9?w.slice(0,8).join(' ').replace(/[,.]$/,'')+' …':s};
@@ -66,7 +66,7 @@ ana(){const[n,y]=indi(),b=st.n.lat!=null&&vaxt(),nk=b&&novbeti().k,ker=b&&indiKe
  ${ker?`<a class="ker" style="display:block" href="#/namaz">${t.kerindi} · ${saat(ker[2])}</a>`:''}
  <a class="ses gen dolu" href="#/quran"><span><b>${t.quran}</b><small>${st.q.ac&&E&&QM?`${t.qal}: ${surad(st.q.s)}, ${t.seh2} ${st.q.p}`:`604 ${t.qp.toLowerCase()} · 30 ${t.cuz}`}</small></span>${nx('quran')}</a>
  <a class="ses gen" href="#/s/${y}/0"><span><small style="margin:0 0 2px">${t.indi}</small><b style="font-size:18px">${t[n]}</b></span>${ik('ir',0,22)}</a>
- ${Yuk.zolaq()}<div class="kq">${kart('iksir',t.iks,t.iksm,'https://iksiri-azam.github.io/?'+st.l,i++)}${kart('kubra',t.kub,t.kubm,'#/kubra',i++)}${kart('elifba',t.elifba,t.elifbam,'#/elifba',i++)}${BOLK.map(k=>kart(k,t[k],yer1(k)?`${ireliSay(k)} / ${say(k)}`:say(k),'#/b/'+k,i++)).join('')}${kart('esma',t.esma,'99','#/esma',i++)}</div>
+ ${Yuk.zolaq()}<div class="kq">${kart('iksir',t.iks,Iks.yer(),'#/iksir',i++)}${kart('kubra',t.kub,t.kubm,'#/kubra',i++)}${kart('elifba',t.elifba,t.elifbam,'#/elifba',i++)}${BOLK.map(k=>kart(k,t[k],yer1(k)?`${ireliSay(k)} / ${say(k)}`:say(k),'#/b/'+k,i++)).join('')}${kart('esma',t.esma,'99','#/esma',i++)}</div>
  ${st.f.length?`<ul class="sira" style="margin-top:12px"><li><a class="ses" href="#/fav"><b>${t.fav}</b><span class="say">${st.f.length}</span></a></li></ul>`:''}
  ${bs?`<p class="bg1">${t.oxundu(bs)}</p>`:''}</main>`},
 b(k){if(!S[k])return V.ana();const y=yer1(k);Sehne.doldur(y?ireliSay(k)/say(k):.1);
@@ -118,6 +118,7 @@ esma(){if(!E)return yukle();return ust()+`<main><div class="bas"><h2>${t.esma}</
 elifba:i=>elifba(i),
 mescid(){return ust()+Mescid.ui()},
 yukle(){return EV?V.ana():ust()+Yuk.ui()},
+iksir(o){return Iks.ui(o)},
 quran(p,a){if(!E||!QM)return yukle();if(p==='axtar')return qAxtar();return p?sehife(Math.max(1,Math.min(604,+p||1)),+a||0):qurAna()}
 };
 const secAd=(s,a)=>s===22&&a===77?t.secs:s===38&&a===24?t.sech:'';
@@ -251,13 +252,13 @@ function gps(o={}){yerG={qal:o.qal,sakit:o.sakit};yerV('ax');const al=()=>{if(YA
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&YAL&&yerG&&!yerG.sakit&&/ret|sonuk/.test(yerG.hal||'')){const q=yerG.qal;setTimeout(()=>gps({qal:q}),400)}});
 const get=(h,r)=>{r?location.replace(h):location.hash=h};
 let icmal=0;
-function geri(){ciz.gerime=true;const[p,a,b]=yol();if(icmal>0){icmal--;history.back()}else get(p==='elifba'&&a?'#/elifba':p==='s'?'#/b/'+a:p==='f'?'#/fav':p==='kubra'&&b?'#/kubra/'+a:p==='kubra'&&a?'#/kubra':p==='quran'&&a?'#/quran':/^(hesab|ay)$/.test(p)?'#/namaz':'#/',1)}
+function geri(){ciz.gerime=true;const[p,a,b]=yol();if(icmal>0){icmal--;history.back()}else get(p==='elifba'&&a?'#/elifba':p==='s'?'#/b/'+a:p==='f'?'#/fav':p==='kubra'&&b?'#/kubra/'+a:p==='iksir'&&a?'#/iksir':p==='kubra'&&a?'#/kubra':p==='quran'&&a?'#/quran':/^(hesab|ay)$/.test(p)?'#/namaz':'#/',1)}
 const isiq=e=>{const s=e.target.closest?.('.ses');if(!s)return;const r=s.getBoundingClientRect();s.style.setProperty('--x',e.clientX-r.left+'px');s.style.setProperty('--y',e.clientY-r.top+'px');if(e.type==='pointerdown'){s.classList.add('bas-v');setTimeout(()=>s.classList.remove('bas-v'),700)}};
 A.addEventListener('pointerdown',isiq,{passive:true});A.addEventListener('pointermove',isiq,{passive:true});
 function bas(e){const b=e.target.closest('button,a,[data-aye],[data-ms]');if(!b)return;const d=b.dataset;
- if(b.tagName==='A'){if(b.hash&&b.target!=='_blank')icmal++;return}
+ if(b.dataset.ikn!=null)return void Iks.bas(b.dataset,e);if(b.tagName==='A'){if(b.hash&&b.target!=='_blank')icmal++;return}
  if(d.aye)return ayeAc(+d.aye);if('bag'in d){if(yerG?.hal)yerG=null;ALT.innerHTML='';return}
- if(elifbaBas(d)||Mescid.bas(d))return;if('tnd'in d){const v=$('#tn video');v.scrollIntoView({block:'center',behavior:'smooth'});return v.play().catch(()=>{})}if('mes'in d){icmal++;get('#/mescid');return Mescid.tap()}
+ if(elifbaBas(d)||Mescid.bas(d)||Iks.bas(d,e))return;if('tnd'in d){const v=$('#tn video');v.scrollIntoView({block:'center',behavior:'smooth'});return v.play().catch(()=>{})}if('mes'in d){icmal++;get('#/mescid');return Mescid.tap()}
  if(d.ad)return Ses.adOxu(+d.ad,0);if('adh'in d)return Ses.adOxu(0,1);if(d.so){const s=+d.so;icmal++;get(`#/quran/${sehi(s,1)}/${s*1000+1}`);return ayeOxu(s*1000+1)}
  if('qa'in d)return qAyar();if('oxt'in d)return ayeOxu(st.q.p===+yol()[1]?st.q.s*1000+st.q.a:QM.p[yol()[1]-1][0]*1000+QM.p[yol()[1]-1][1]);if('pz'in d)return Ses.pauza();if('dn'in d)return Ses.dur();if(d.ky){const n=novAye(Ses.k,+d.ky);return n&&ayeOxu(n)}
  if(d.qk){const k=d.qk;st.q[k]=k==='rc'||k==='rb'?d.v:+d.v;save();if(Ses.k&&(k==='rc'||k==='rb'))Ses.oxu(Ses.k,qari(Math.floor(Ses.k/1000)),st.q.sp,st.q.tk);if(k==='sp')Ses.suret(+d.v);const y=scrollY;ciz();scrollTo(0,y);return qAyar()}if(d.qz){st.z=+d.qz;save();ciz();return qAyar()}
@@ -284,7 +285,7 @@ function bas(e){const b=e.target.closest('button,a,[data-aye],[data-ms]');if(!b)
  if(d.gn)return get('#/namaz'+(+d.gn?'/'+d.gn:''),1);
  if(d.qt){st.q.t=d.qt;save();qurAna.a=1;return ciz()}if('pg'in d){const v=Math.max(1,Math.min(604,+$('#pn').value||1)),ic=+yol()[1];ALT.innerHTML='';if(!ic)icmal++;Ses.dur();return get('#/quran/'+v,ic?1:0)}
  if(d.vr)return varaq(+d.vr);if('qkec'in d)return qKec();if('qmm'in d){st.q.m=st.q.m?0:1;save();ciz();return scrollTo(0,0)}}
-A.addEventListener('click',bas);ALT.addEventListener('click',bas);
+Iks.qur(A);A.addEventListener('click',bas);ALT.addEventListener('click',bas);
 // Quran səhifəsini barmaqla çevir: səhifə barmağın altınca gedir. Sola = irəli, sağa = geri (ayarda dəyişir)
 const V1=(()=>{let b=null,dx=0,yan=null,n=0,mas=0;const yn=()=>st.q.vy?-1:1,az=matchMedia('(prefers-reduced-motion:reduce)');
  const cek=d=>{const q=$('#qob');if(!q)return 0;n=st.q.p+d;if(n<1||n>604){n=0;return 0}yan?.remove();const r=q.getBoundingClientRect();yan=document.createElement('main');yan.className=q.className+' yan';yan.innerHTML=sehMetn(n);yan.setAttribute('aria-hidden','true');yan.style.cssText=`top:${$('.ust').offsetHeight}px;left:${r.left}px;width:${r.width}px`;A.append(yan);mas=innerWidth;yan.d=d;return 1};
