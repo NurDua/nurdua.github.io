@@ -1,0 +1,6 @@
+Tanitim videolarinin sesi / Voices in the intro videos
+az: orucexe/kokoro-tts-azerbaijani (Apache 2.0)
+en: hexgrad/Kokoro-82M (Apache 2.0)
+tr: dcx514ai/piper-tr-turkish-tts-high, "Cem" (MIT)
+ru: Piper "natasha", SOVA TTS dataset, http://dataset.sova.ai/SOVA-TTS/natasha (CC BY 4.0)
+Musiqi / music: oz sintezimiz (own synthesis)
