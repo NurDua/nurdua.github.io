@@ -1,6 +1,6 @@
 // İnternet varsa həmişə təzə səhifə, yoxdursa yaddaşdakı. Video və APK yaddaşa yığılmır.
-const K='nur16';
-addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(K).then(c=>c.addAll(['./','fonts/fonts.css','manifest.webmanifest','ikon/192.png','ikon/a.webp','ikon/k.webp','ikon/n.webp','js/acilis.js','data/dualar.json','data/esma.json','data/qm.json','data/sm.json','data/yer.json','style.css','js/metn.js','js/vaxt.js','js/sehne.js','js/tecvid.js','js/ses.js','js/mescid.js','js/yukle.js','js/iksir.js','data/iksir.json','data/mescid/i.json','js/elifba.js','data/elifba.json','js/app.js'])))});
+const K='nur18';
+addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(K).then(c=>c.addAll(['./','fonts/fonts.css','manifest.webmanifest','ikon/192.png','ikon/a.webp','ikon/k.webp','ikon/n.webp','js/acilis.js','data/dualar.json','data/esma.json','data/qm.json','data/sm.json','data/tm.json','js/bildir.js','data/yer.json','style.css','js/metn.js','js/vaxt.js','js/sehne.js','js/tecvid.js','js/ses.js','js/mescid.js','js/yukle.js','js/iksir.js','data/iksir.json','data/mescid/i.json','js/elifba.js','data/elifba.json','js/app.js'])))});
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==K).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{
   const u=new URL(e.request.url);

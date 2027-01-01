@@ -1,6 +1,6 @@
-// Quran qiraəti (Şərif Mustafa: archive.org, tam surə; o biri qarilər: everyayah.com, ayə-ayə) və söz-söz oxunuş (quran.com). Səslər saytda saxlanmır.
-const QARI={Serif:'Şərif Mustafa',Alafasy_64kbps:'Mishary Alafasy',Husary_64kbps:'Mahmud Husary',Husary_Muallim_128kbps:'Husary (muallim)',Minshawy_Murattal_128kbps:'Minshawy',Abdul_Basit_Murattal_192kbps:'Abdul Basit','Abdurrahmaan_As-Sudais_192kbps':'As-Sudais',Maher_AlMuaiqly_64kbps:'Maher al-Muaiqly',Ghamadi_40kbps:'Saad al-Ghamidi'};
-let SM={}; // surə → [ünvan, [ayələrin başladığı saniyə]]
+// Quran qiraəti (Şərif Mustafa, Tareq Mohammad: archive.org, tam surə; o biri qarilər: everyayah.com, ayə-ayə) və söz-söz oxunuş (quran.com). Səslər saytda saxlanmır.
+const QARI={Serif:'Şərif Mustafa',Tareq:'Tareq Mohammad',Alafasy_64kbps:'Mishary Alafasy',Husary_64kbps:'Mahmud Husary',Husary_Muallim_128kbps:'Husary (muallim)',Minshawy_Murattal_128kbps:'Minshawy',Abdul_Basit_Murattal_192kbps:'Abdul Basit','Abdurrahmaan_As-Sudais_192kbps':'As-Sudais',Maher_AlMuaiqly_64kbps:'Maher al-Muaiqly',Ghamadi_40kbps:'Saad al-Ghamidi'};
+const TS={Serif:{},Tareq:{}}; // tam surə yazıları: surə → [ünvan, [ayələrin başladığı saniyə]]
 const Ses=(()=>{const a=new Audio(),u3=n=>String(n).padStart(3,'0');let ayə=null,qalan=0,sozler=[],tam=null,atla=null,ad=null,xeta=()=>{},deyis=()=>{},bitdi=()=>{},adla=()=>{};
  const nov=new Audio();nov.preload='auto';
  a.preload='auto';const cal=()=>{const p=a.play();if(p)p.catch(e=>{if(e.name!=='AbortError'){dur();xeta()}})},gozle=v=>document.body.toggleAttribute('data-syk',v);
@@ -18,7 +18,7 @@ const Ses=(()=>{const a=new Audio(),u3=n=>String(n).padStart(3,'0');let ayə=nul
  function adOxu(i,h){if(ayə)dur();tam=null;sozler=[];ad={i,h};a.src=adU(i);a.defaultPlaybackRate=a.playbackRate=1;cal();adla(ad);if(h&&i<99)nov.src=adU(i+1)}
  return{set(x,d,b,n){xeta=x;deyis=d;bitdi=b;adla=n},dur,get k(){return ayə},get ad(){return ad},get fasile(){return!!(ayə||ad)&&a.paused},adOxu,
  oxu(k,q,suret,tekrar){if(ad)dur();const s=Math.floor(k/1000),v=k%1000;qalan=tekrar;sozler=[];
-  if(q==='Serif'){const[u,z]=SM[s],bas=v===1?0:z[v-1],davam=tam===z&&ayə&&!a.paused&&!a.ended&&Math.abs(a.currentTime-z[v-1])<.6;ayə=k;tam=z;if(!davam){if(a.src!==u)a.src=u;get(bas)}a.defaultPlaybackRate=a.playbackRate=suret;if(!davam)cal();return deyis(k)}
+  if(TS[q]){const[u,z]=TS[q][s],bas=v===1?0:z[v-1],davam=tam===z&&ayə&&!a.paused&&!a.ended&&Math.abs(a.currentTime-z[v-1])<.6;ayə=k;tam=z;if(!davam){if(a.src!==u)a.src=u;get(bas)}a.defaultPlaybackRate=a.playbackRate=suret;if(!davam)cal();return deyis(k)}
   const u=x=>`https://everyayah.com/data/${q}/${x}.mp3`,m=u(u3(s)+u3(v)),b=v===1&&s!==1&&s!==9;ayə=k;tam=atla=null;sozler=b?[m]:[];a.src=b?u('001001'):m; /* surə başında bismillah */a.defaultPlaybackRate=a.playbackRate=suret;cal();deyis(k)},
  suret(x){a.defaultPlaybackRate=a.playbackRate=x},pauza(){if(a.paused)cal();else a.pause();ad?adla(ad):deyis(ayə)},
  soz([s,v,i,n]){if(ayə||ad)dur();tam=null;sozler=Array.from({length:n},(_,j)=>`https://audio.qurancdn.com/wbw/${u3(s)}_${u3(v)}_${u3(i+j)}.mp3`);a.dataset.s=1;a.src=sozler.shift();a.playbackRate=1;cal()}}})();

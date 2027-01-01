@@ -17,6 +17,11 @@ const Sehne=(()=>{let qurulub='',p=0;const N=70,$$=s=>document.querySelectorAll(
  return{qur,doldur}})();
 // Ana ekran kartlarının kiçik canlı naxışları
 const NX={
+tehecud:`<path class="qz" d="M38 12a17 17 0 1 0 13 26 14.500 14.500 0 1 1-13-26Z"/><path class="ucq qz" d="M49 13l1.200 3.300 3.300 1.200-3.300 1.200L49 22l-1.200-3.300-3.300-1.200 3.300-1.200Z"/><path d="M10 54h44"/>`,
+sab:`<path d="M6 46h52"/><path class="qz" d="M20 46a12 12 0 0 1 24 0Z"/><path class="iq" d="M32 28v-7M18.500 33l-5-5M45.500 33l5-5M12 46"/><path d="M18 52h28M25 58h14"/>`,
+nsonra:`<path d="M32 9c3 0 5.500 2.500 5.500 5.500S35 20 32 20s-5.500-2.500-5.500-5.500S29 9 32 9ZM32 20c-9 2-12 10-13 20h26c-1-10-4-18-13-20ZM12 54c3-9 9-14 20-14s17 5 20 14Z"/><path class="yn" d="M25 33h14"/>`,
+vitr:`<path d="M12 55h40M17 55V31c0-9 9-12 15-20 6 8 15 11 15 20v24"/><path class="yn" d="M32 26c4 5 4.500 7 4.500 9a4.500 4.500 0 0 1-9 0c0-2 .5-4 4.500-9Z"/><path d="M32 26v-6"/>`,
+sefer:`<path d="M10 54c10 0 8-10 18-10s8-12 18-12"/><path class="ucq" d="M46 32s-9-7.500-9-14.500a9 9 0 0 1 18 0c0 7-9 14.500-9 14.500Z"/><circle class="qz" cx="46" cy="17.500" r="3"/><circle cx="10" cy="54" r="2.600" class="qz"/>`,
 salavat:`<g class="don">${Array.from({length:8},(_,i)=>`<ellipse cx="32" cy="18" rx="5.5" ry="12" transform="rotate(${i*45} 32 32)"/>`).join('')}</g><circle cx="32" cy="32" r="3.5" class="qz"/>`,
 iksir:`<path d="M26 10h12M28 10v13L16 46a7 7 0 0 0 6 10h20a7 7 0 0 0 6-10L36 23V10"/><clipPath id="sq"><path d="M28 23 16 46a7 7 0 0 0 6 10h20a7 7 0 0 0 6-10L36 23Z"/></clipPath><g clip-path="url(#sq)" stroke="none"><path class="dalga" fill="#c4142f" d="M-20 40q6-4 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0V64H-20Z"/></g><circle cx="29" cy="47" r="1.5" class="kop"/><circle cx="36" cy="50" r="1.2" class="kop b"/>`,
 kubra:`<path d="M14 54h36M18 54V40h28v14M18 40c0-10 8-13 14-21 6 8 14 11 14 21"/><path d="M32 19v-4" /><path class="qz" d="M34.5 3.2a5.6 5.6 0 1 0 3.4 8.6 4.7 4.7 0 1 1-3.4-8.6Z"/><path class="yn" d="M29 54v-6a3 3 0 0 1 6 0v6Z"/>`,
