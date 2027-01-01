@@ -35,7 +35,7 @@ const indiKer=b=>{const n=Date.now();return kerah(b).find(x=>n>=x[1]&&n<x[2])};
 // ---- tema
 const TR={nur:'#f3f5f0',iksir:'#35080f',yarpaq:'#f2eadb',gece:'#16203a'};
 function gecedir(){if(st.n.lat!=null){const b=vaxt(),n=Date.now();return n<b.gun||n>b.bat}const h=new Date().getHours();return h<7||h>=19}
-function tema(){const g=TR[st.t]?st.t:gecedir()?'gece':'nur';document.documentElement.dataset.t=g;const y=yol();const tf=document.body.classList.contains('tam')&&y[0]==='quran';if(Ses.k&&!(y[0]==='quran'&&+y[1]))Ses.dur();if(Ses.ad&&y[0]!=='esma')Ses.dur();if(y[0]!=='mescid')Mescid.dayan();if(!(y[0]==='iksir'&&y[1]))Iks.dur();document.body.className=y[0]==='quran'&&y[1]?'quran'+(tf?' tam':''):/^[sfd]$/.test(y[0])||y[0]==='kubra'&&y[2]?'oxuma':y[0]==='iksir'&&y[1]?'oxuma ikoxu':'';$('[name=theme-color]').content=TR[g];if(EV)Tetbiq.reng(TR[g]);Sehne.qur(g)}
+function tema(){const g=TR[st.t]?st.t:gecedir()?'gece':'nur';document.documentElement.dataset.t=g;const y=yol();const tf=document.body.classList.contains('tam')&&y[0]==='quran';if(Ses.k&&!(y[0]==='quran'&&+y[1]))Ses.dur();if(Ses.ad&&y[0]!=='esma')Ses.dur();if(y[0]!=='mescid')Mescid.dayan();if(!(y[0]==='iksir'&&y[1]))Iks.dur();document.body.className=y[0]==='quran'&&y[1]?'quran'+(tf?' tam':''):/^[sfd]$/.test(y[0])||y[0]==='kubra'&&y[2]?'oxuma':y[0]==='iksir'&&y[1]?'oxuma ikoxu':'';$('[name=theme-color]').content=TR[g];if(EV)Tetbiq.reng(window.ACILIR?'#17462f':TR[g]);Sehne.qur(g)}
 const bugunSay=()=>Object.keys(st.c).filter(i=>st.c[i]>=(D?.[i]?.c?hd(i):1)).length;
 // ---- mətnlər
 const qisa=s=>{const w=s.split(' ');return w.length>9?w.slice(0,8).join(' ').replace(/[,.]$/,'')+' …':s};
