@@ -7,7 +7,7 @@ ru:{b:'Отзыв и предложения',q:'Нашли ошибку или �
 const Rey=(()=>{
  // Web3Forms açarları: hər açar bir mailə bağlıdır və açıq ola bilər (yalnız həmin mailə məktub göndərir).
  // Siyahı boşdursa, rəy düymələri görünmür.
- const KEY=[],EP='https://api.web3forms.com/submit';
+ const KEY=['0e992af2-c2ac-4e1f-9bb3-805e091fb702'],EP='https://api.web3forms.com/submit';
  const F={nv:0,hs:7,mt:'',dua:''};let hal='',xeta={},mesgul=0;const x=()=>RT[st.l],kim=()=>st.rk||(st.rk={ad:'',sy:'',ml:''});
  const duaAd=i=>{const d=D[i];return d?`${d.t?.[st.l]||d.o?.[st.l]?.slice(0,60)||i}`:''};
  const nov=(k,a)=>`<div class="c">${a.map((s,i)=>`<button type="button" class="s" data-ry="${k}" data-v="${i}" aria-pressed="${F[k]===i}">${s}</button>`).join('')}</div>`;
