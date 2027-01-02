@@ -79,7 +79,7 @@ ana(){const[n,y]=indi(),b=st.n.lat!=null&&vaxt(),nk=b&&novbeti().k,ker=b&&indiKe
  <a class="ses gen" href="#/s/${y}/0"><span><small style="margin:0 0 2px">${t.indi}</small><b style="font-size:18px">${t[n]}</b></span>${ik('ir',0,22)}</a>
  ${Yuk.zolaq()}${QRP.map(([b,K])=>`<h3 class="qrup kqb">${t[b]}</h3><div class="kq">${K.map(k=>k==='iksir'?kart(k,t.iks,Iks.yer(),'#/iksir',i++):k==='kubra'?kart(k,t.kub,t.kubm,'#/kubra',i++):k==='elifba'?kart(k,t.elifba,t.elifbam,'#/elifba',i++):k==='esma'?kart(k,t.esma,'99','#/esma',i++):kart(k,t[k],yer1(k)?`${ireliSay(k)} / ${say(k)}`:say(k),'#/b/'+k,i++)).join('')}</div>`).join('')}
  ${st.f.length?`<ul class="sira" style="margin-top:12px"><li><a class="ses" href="#/fav"><b>${t.fav}</b><span class="say">${st.f.length}</span></a></li></ul>`:''}
- <a class="ses gen ryk" href="#/rey">${ik('mk',0,26)}<span><b>${Rey.ad()}</b><small>${Rey.alt()}</small></span>${ik('ir',0,18)}</a>
+ ${Rey.var()?`<a class="ses gen ryk" href="#/rey">${ik('mk',0,26)}<span><b>${Rey.ad()}</b><small>${Rey.alt()}</small></span>${ik('ir',0,18)}</a>`:''}
  ${bs?`<p class="bg1">${t.oxundu(bs)}</p>`:''}</main>`},
 b(k){if(!S[k])return V.ana();const y=yer1(k);Sehne.doldur(y?ireliSay(k)/say(k):.1);
  return ust()+`<main>${BSM}<div class="bas"><h2>${t[k]}</h2>${k==='ruqye'?`<p>${t.rq}</p>`:''}</div>
@@ -105,7 +105,7 @@ ayar(){const s=(b,k,o)=>`<section class="sec"><h3>${b}</h3><div class="c">${o.ma
  <section class="sec"><h3>${t.tema}</h3><div class="tmk">${Object.keys(O).map(k=>`<button data-set="t" data-v="${k}" aria-pressed="${st.t===k}"><i style="--o:${O[k]}"></i>${t.tm[k]}</button>`).join('')}</div><p>${t.tmq}</p></section>
  ${s(t.yazi,'z',[[1,t.n1],[1.2,t.n2],[1.4,t.n3]])}<section class="sec"><h3>${t.goster}</h3><div class="c">${c('o',t.ox)}${c('m',t.me)}</div></section>
  <section class="sec"><h3>${t.namaz}</h3><div class="siy"><button data-get="yer"><span>${t.yer}</span><span style="color:var(--soft)">${esc(st.n.ad||'–')}</span></button><button data-get="hesab"><span>${t.hes}</span><span style="color:var(--soft);text-align:right">${USUL[usul()].n[li()]}</span></button><button data-get="bildiris"><span>${Bil.ad()}</span>${ik('ir',0,18)}</button></div></section>
- <section class="sec"><h3>${Rey.ad()}</h3><div class="siy"><button data-get="rey"><span>${Rey.alt()}</span>${ik('ir',0,18)}</button></div></section></main>`},
+ ${Rey.var()?`<section class="sec"><h3>${Rey.ad()}</h3><div class="siy"><button data-get="rey"><span>${Rey.alt()}</span>${ik('ir',0,18)}</button></div></section>`:''}</main>`},
 bildiris(){return ust()+Bil.ui()},
 rey(k,i){return ust()+Rey.ui(k,i&&decodeURIComponent(i))},
 // ---- namaz
@@ -216,7 +216,7 @@ function oxu(ids,n,h,son){const i=ids[n];if(!i)return V.ana();const e=D[i],l=st.
  `<main class="oxu">${bas?`<h2>${esc(bas)}</h2>`:''}${e.t&&e.w?`<p class="kim">${esc(e.w[l])}</p>`:''}
  <p class="ar${uz?' uz':''}" lang="ar" dir="rtl">${a}</p>${st.o?`<p class="lat${uz?' uz':''}">${esc(e.o[l])}</p>`:''}${st.m?`<p class="men">${esc(e.m[l])}</p>`:''}
  ${e.c?.length>1?`<div class="hedef">${e.c.map(c=>`<button data-h="${c}" aria-pressed="${hd(i)===c}">${c} ${t.dene}</button>`).join('')}</div>`:''}
- <div class="qeyd">${e.n?`<p>${esc(e.n[l])}</p>`:''}<p>${t.men}: ${esc(e.r[l])}</p></div><p class="ryl"><a href="#/rey/d/${encodeURIComponent(i)}">${Rey.sehv()}</a></p></main><div class="dib"><div id="dib">${dib()}</div></div>`}
+ <div class="qeyd">${e.n?`<p>${esc(e.n[l])}</p>`:''}<p>${t.men}: ${esc(e.r[l])}</p></div>${Rey.var()?`<p class="ryl"><a href="#/rey/d/${encodeURIComponent(i)}">${Rey.sehv()}</a></p>`:''}</main><div class="dib"><div id="dib">${dib()}</div></div>`}
 const dolu=()=>{const{i,n,ids}=SR,c=hd(i);Sehne.doldur(c?(st.c[i]||0)/c:(n+1)/ids.length)};
 function dib(){const{ids,n,i,son}=SR,c=hd(i),v=st.c[i]||0,b=`<button class="nav" data-d="-1" ${n?'':'disabled'} aria-label="${t.geri}">${ik('ge',0,22)}</button>`;
  if(!c)return b+`<button class="nav ireli" data-ox>${t.oxudum}</button>`;
