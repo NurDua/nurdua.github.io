@@ -3,7 +3,7 @@ let EL=null;const HF='اأإدذرزوى'; // özündən sonrakına bitişməyə
 const sekl=h=>{const z='\u200d';return HF.includes(h)?[h,h,z+h,z+h]:[h,h+z,z+h+z,z+h]};
 const sesD=q=>`<button class="dinle" data-soz="${q.join(',')}" aria-label="${t.oxut}">${ik('se',0,20)}</button>`;
 const TCY=v=>Tecvid.yaz(v,0,0,1,1);
-const misal=(x,r)=>`<div class="msl"><span lang="ar" dir="rtl">${r?TCY(x.ar):Tecvid.yaz(x.ar,0,0,1,0)}</span><small>${esc(x.o[st.l])}</small>${sesD(x.q)}</div>`;
+const misal=(x,r)=>`<div class="msl"><span lang="ar" dir="rtl">${r?TCY(x.ar):Tecvid.yaz(x.ar,0,0,1,0)}</span><small>${esc(x.o[st.l])}</small>${sesD(x.b?[...x.q,...x.b]:x.q)}</div>`;
 const qisaH=h=>h==='ا'?'أ':h;
 function harfKart(h){const x=EL.h.find(e=>e.h===h),l=st.l;return`<div class="hkart"><div class="hb" lang="ar">${h}</div><h3>${x.n[l]}${x.q?` <i>${t.qalin}</i>`:''}</h3><p>${x.s[l]}</p><div class="hsek">${sekl(h).map((s,i)=>`<span><b lang="ar">${s}</b>${t.sek[i]}</span>`).join('')}</div><div class="hsz"><span>${t.sozde}</span><b lang="ar" dir="rtl">${x.w.ar}</b><small>${esc(x.w.o[l])}</small>${sesD(x.w.q)}</div></div>`}
 function dersIc(d){const l=st.l,k=d.k;

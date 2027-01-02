@@ -4,7 +4,7 @@ const TS={Serif:{},Tareq:{}}; // tam surə yazıları: surə → [ünvan, [ayəl
 const Ses=(()=>{const a=new Audio(),u3=n=>String(n).padStart(3,'0');let ayə=null,qalan=0,sozler=[],tam=null,atla=null,ad=null,xeta=()=>{},deyis=()=>{},bitdi=()=>{},adla=()=>{};
  const nov=new Audio();nov.preload='auto';
  a.preload='auto';const cal=()=>{const p=a.play();if(p)p.catch(e=>{if(e.name!=='AbortError'){dur();xeta()}})},gozle=v=>document.body.toggleAttribute('data-syk',v);
- function dur(){a.pause();ayə=null;sozler=[];tam=atla=null;gozle(false);if(ad){ad=null;adla(null)}deyis(null)}
+ let par=0;function dur(){a.pause();par=0;a.volume=1;ayə=null;sozler=[];tam=atla=null;gozle(false);if(ad){ad=null;adla(null)}deyis(null)}
  const get=x=>{atla=x;if(a.readyState){a.currentTime=x;atla=null}};
  a.addEventListener('loadedmetadata',()=>{if(atla!=null){a.currentTime=atla;atla=null}});
  a.addEventListener('waiting',()=>gozle(true));a.addEventListener('playing',()=>gozle(false));
@@ -21,4 +21,8 @@ const Ses=(()=>{const a=new Audio(),u3=n=>String(n).padStart(3,'0');let ayə=nul
   if(TS[q]){const[u,z]=TS[q][s],bas=v===1?0:z[v-1],davam=tam===z&&ayə&&!a.paused&&!a.ended&&Math.abs(a.currentTime-z[v-1])<.6;ayə=k;tam=z;if(!davam){if(a.src!==u)a.src=u;get(bas)}a.defaultPlaybackRate=a.playbackRate=suret;if(!davam)cal();return deyis(k)}
   const u=x=>`https://everyayah.com/data/${q}/${x}.mp3`,m=u(u3(s)+u3(v)),b=v===1&&s!==1&&s!==9;ayə=k;tam=atla=null;sozler=b?[m]:[];a.src=b?u('001001'):m; /* surə başında bismillah */a.defaultPlaybackRate=a.playbackRate=suret;cal();deyis(k)},
  suret(x){a.defaultPlaybackRate=a.playbackRate=x},pauza(){if(a.paused)cal();else a.pause();ad?adla(ad):deyis(ayə)},
- soz([s,v,i,n]){if(ayə||ad)dur();tam=null;sozler=Array.from({length:n},(_,j)=>`https://audio.qurancdn.com/wbw/${u3(s)}_${u3(v)}_${u3(i+j)}.mp3`);a.dataset.s=1;a.src=sozler.shift();a.playbackRate=1;cal()}}})();
+ // sözlər birləşik oxunanda (huvallahu, nârullâhi, min şərri…) ayə qiraətindən həmin parça çalınır: b..e saniyə
+ // vaxtlar: github.com/cpfair/quran-align (CC BY 4.0)
+ parca(s,v,b,e){dur();a.src=`https://everyayah.com/data/Husary_Muallim_128kbps/${u3(s)}${u3(v)}.mp3`;a.defaultPlaybackRate=a.playbackRate=1;atla=b;const z=par=Symbol();
+  const bax=()=>{if(par!==z)return;const q=e-a.currentTime;if(atla==null&&!a.seeking&&q<.07)a.volume=Math.max(0,Math.min(1,q/.07));if(atla==null&&q<=0){a.pause();a.volume=1;par=0;return}setTimeout(bax,12)};cal();bax()},
+ soz([s,v,i,n,b,e]){if(e)return this.parca(s,v,b,e);if(ayə||ad||par)dur();tam=null;sozler=Array.from({length:n},(_,j)=>`https://audio.qurancdn.com/wbw/${u3(s)}_${u3(v)}_${u3(i+j)}.mp3`);a.dataset.s=1;a.src=sozler.shift();a.playbackRate=1;cal()}}})();
